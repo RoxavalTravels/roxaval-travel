@@ -1,10 +1,16 @@
 {
-  "breadcrumb": { "home": "Startseite", "packages": "Reisepakete" },
+  "breadcrumb": {
+    "home": "Startseite",
+    "packages": "Reisepakete"
+  },
   "eyebrow": "Kuratierte Reisen",
   "title": "Reisepakete",
   "subtitle": "Durchdacht gestaltete Reiserouten - oder die Grundlage für eine Reise, die wir ganz nach Ihren Wünschen anpassen.",
   "searchPlaceholder": "Reisepakete durchsuchen…",
-  "filters": { "categories": "Kategorien", "types": "Typen" },
+  "filters": {
+    "categories": "Kategorien",
+    "types": "Typen"
+  },
   "sort": {
     "newest": "Neueste",
     "priceLowToHigh": "Preis: Aufsteigend",
@@ -54,5 +60,80 @@
     "viewAll": "Alle Ansehen",
     "notFound": "Reisepaket nicht gefunden",
     "backToPackages": "Zurück zu den Reisepaketen"
+  },
+  "guide": {
+    "title": "Private Sri-Lanka-Rundreisen mit Fahrer-Guide",
+    "intro": "Jede Reise von Roxaval Travels ist privat: Sie reisen im eigenen klimatisierten Fahrzeug mit eigenem Fahrer-Guide und in dem Tempo, das Sie wählen. Beginnen Sie mit einer fertigen Sri-Lanka-Rundreise nach Dauer oder Reisestil und ändern Sie anschließend alles, was Sie möchten.",
+    "groups": [
+      {
+        "title": "Flitterwochen in Sri Lanka",
+        "text": "Romantische Sri-Lanka-Flitterwochen-Reisen mit Sigiriya bei Sonnenuntergang, der Panoramazugfahrt nach Ella, Walbeobachtung in Mirissa und einem abendlichen Spaziergang durch das Galle Fort.",
+        "links": [
+          {
+            "slug": "sri-lanka-honeymoon-tour-10-days",
+            "label": "10-tägige Flitterwochen-Rundreise Sri Lanka"
+          },
+          {
+            "slug": "romantic-beach-escape",
+            "label": "Romantische Strandreise (6 Tage)"
+          }
+        ]
+      },
+      {
+        "title": "Kurze Sri-Lanka-Rundreisen (3 bis 5 Tage)",
+        "text": "Kurze private Touren für ein verlängertes Wochenende oder einen Zwischenstopp durch Kandy, Nuwara Eliya und das Teeland, bei einigen Reisen mit dem Elefantenwaisenhaus Pinnawala.",
+        "links": [
+          {
+            "slug": "ceylon-escape-tour",
+            "label": "3-tägige Ceylon-Kurzreise"
+          },
+          {
+            "slug": "hidden-gems-of-sri-lanka-tour",
+            "label": "4-tägige Tour zu verborgenen Schätzen"
+          },
+          {
+            "slug": "highlights-of-sri-lanka",
+            "label": "5-tägige Höhepunkte von Sri Lanka"
+          }
+        ]
+      },
+      {
+        "title": "Sri-Lanka-Rundreisen für eine Woche (6 bis 8 Tage)",
+        "text": "Eine Woche reicht für die klassische Route: Sigiriya und das Kulturdreieck, Kandy, das Hochland sowie eine Safari oder ein paar Tage an der Südküste.",
+        "links": [
+          {
+            "slug": "sri-lanka-highlights-tour",
+            "label": "6-tägige Sri-Lanka-Highlights-Rundreise"
+          },
+          {
+            "slug": "sri-lanka-hill-country-tour",
+            "label": "7-tägige Hochland-Rundreise"
+          },
+          {
+            "slug": "classic-sri-lanka-8-days",
+            "label": "8-tägige klassische Sri-Lanka-Rundreise"
+          }
+        ]
+      },
+      {
+        "title": "Längere Sri-Lanka-Rundreisen (12 bis 15 Tage)",
+        "text": "Mit ein bis zwei Wochen können Sie die Ostküste oder den Süden einbeziehen, zwischen den Stationen langsamer reisen und die Insel intensiver erleben.",
+        "links": [
+          {
+            "slug": "sri-lanka-grand-tour-12-days-private-round-trip",
+            "label": "12-tägige Grand Tour (private Rundreise)"
+          },
+          {
+            "slug": "sri-lankas-east-coast-paradise",
+            "label": "12-tägige Ostküsten-Luxusreise"
+          },
+          {
+            "slug": "sri-lanka-discovery-tour-15-days",
+            "label": "15-tägige Entdeckungstour"
+          }
+        ]
+      }
+    ],
+    "outro": "Nichts dabei? Nennen Sie uns mit dem Formular für individuelle Reisen weiter unten Ihre Reisedaten, die Gruppengröße und Ihre Interessen, und unser Team erstellt Ihnen ein persönliches Angebot."
   }
 }

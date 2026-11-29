@@ -1,10 +1,16 @@
 {
-  "breadcrumb": { "home": "Accueil", "packages": "Circuits" },
+  "breadcrumb": {
+    "home": "Accueil",
+    "packages": "Circuits"
+  },
   "eyebrow": "Voyages sélectionnés",
   "title": "Circuits",
   "subtitle": "Des itinéraires soigneusement conçus - ou la base d'un voyage que nous adaptons entièrement à vos envies.",
   "searchPlaceholder": "Rechercher des circuits…",
-  "filters": { "categories": "Catégories", "types": "Types" },
+  "filters": {
+    "categories": "Catégories",
+    "types": "Types"
+  },
   "sort": {
     "newest": "Plus récent",
     "priceLowToHigh": "Prix : croissant",
@@ -54,5 +60,80 @@
     "viewAll": "Voir Tout",
     "notFound": "Circuit introuvable",
     "backToPackages": "Retour aux Circuits"
+  },
+  "guide": {
+    "title": "Circuits privés au Sri Lanka avec chauffeur-guide",
+    "intro": "Chaque circuit Roxaval Travels est privé : votre propre véhicule climatisé, un chauffeur-guide et le rythme que vous choisissez. Partez d'un circuit au Sri Lanka tout prêt, selon sa durée ou son style, puis modifiez tout ce que vous souhaitez.",
+    "groups": [
+      {
+        "title": "Voyages de noces au Sri Lanka",
+        "text": "Des circuits de lune de miel romantiques au Sri Lanka qui réunissent Sigiriya au coucher du soleil, le train panoramique vers Ella, l'observation des baleines à Mirissa et une promenade en soirée dans le fort de Galle.",
+        "links": [
+          {
+            "slug": "sri-lanka-honeymoon-tour-10-days",
+            "label": "Circuit lune de miel de 10 jours au Sri Lanka"
+          },
+          {
+            "slug": "romantic-beach-escape",
+            "label": "Escapade romantique à la plage (6 jours)"
+          }
+        ]
+      },
+      {
+        "title": "Courts circuits au Sri Lanka (3 à 5 jours)",
+        "text": "De courts circuits privés pour un week-end prolongé ou une escale, à travers Kandy, Nuwara Eliya et le pays du thé, avec l'orphelinat d'éléphants de Pinnawala sur certains itinéraires.",
+        "links": [
+          {
+            "slug": "ceylon-escape-tour",
+            "label": "Escapade à Ceylan de 3 jours"
+          },
+          {
+            "slug": "hidden-gems-of-sri-lanka-tour",
+            "label": "Circuit « trésors cachés » de 4 jours"
+          },
+          {
+            "slug": "highlights-of-sri-lanka",
+            "label": "Incontournables du Sri Lanka en 5 jours"
+          }
+        ]
+      },
+      {
+        "title": "Circuits d'une semaine au Sri Lanka (6 à 8 jours)",
+        "text": "Une semaine suffit pour la route classique : Sigiriya et le Triangle culturel, Kandy, les hautes terres et un safari ou quelques jours sur la côte sud.",
+        "links": [
+          {
+            "slug": "sri-lanka-highlights-tour",
+            "label": "Circuit incontournables de 6 jours"
+          },
+          {
+            "slug": "sri-lanka-hill-country-tour",
+            "label": "Circuit des hautes terres de 7 jours"
+          },
+          {
+            "slug": "classic-sri-lanka-8-days",
+            "label": "Circuit classique de 8 jours au Sri Lanka"
+          }
+        ]
+      },
+      {
+        "title": "Circuits plus longs au Sri Lanka (12 à 15 jours)",
+        "text": "Avec une à deux semaines, vous pouvez ajouter la côte est ou le sud, ralentir entre les étapes et découvrir l'île plus en profondeur.",
+        "links": [
+          {
+            "slug": "sri-lanka-grand-tour-12-days-private-round-trip",
+            "label": "Grand circuit de 12 jours (circuit privé)"
+          },
+          {
+            "slug": "sri-lankas-east-coast-paradise",
+            "label": "Circuit de luxe de 12 jours sur la côte est"
+          },
+          {
+            "slug": "sri-lanka-discovery-tour-15-days",
+            "label": "Circuit découverte de 15 jours"
+          }
+        ]
+      }
+    ],
+    "outro": "Rien ne vous convient ? Indiquez-nous vos dates, la taille de votre groupe et vos envies avec le formulaire de voyage sur mesure ci-dessous, et notre équipe vous préparera un devis personnalisé."
   }
 }

@@ -26,6 +26,7 @@ function WhenNearViewport({ children, minHeight }: { children: React.ReactNode; 
 }
 import { useApiList } from '../hooks/useApiList';
 import { PackageCard } from '../components/packages/PackageCard';
+import { PackageGuide } from '../components/packages/PackageGuide';
 import { BreadcrumbBackRow } from '../components/layout/BreadcrumbBackRow';
 import { FilterBar } from '../components/ui/FilterBar';
 import { Pagination } from '../components/ui/Pagination';
@@ -126,6 +127,8 @@ export function TourPackages() {
           </>
         }
       </section>
+
+      <PackageGuide />
 
       {/* Colorful CTA & Wizard Section */}
       <section id="custom-tour" className="relative py-24 overflow-hidden">

@@ -1,10 +1,16 @@
 {
-  "breadcrumb": { "home": "Home", "packages": "Tour Packages" },
+  "breadcrumb": {
+    "home": "Home",
+    "packages": "Tour Packages"
+  },
   "eyebrow": "Curated journeys",
   "title": "Tour Packages",
   "subtitle": "Thoughtfully designed itineraries - or the foundation for a trip we tailor entirely around you.",
   "searchPlaceholder": "Search tour packages…",
-  "filters": { "categories": "Categories", "types": "Types" },
+  "filters": {
+    "categories": "Categories",
+    "types": "Types"
+  },
   "sort": {
     "newest": "Newest",
     "priceLowToHigh": "Price: Low to High",
@@ -54,5 +60,80 @@
     "viewAll": "View All",
     "notFound": "Tour package not found",
     "backToPackages": "Back to Tour Packages"
+  },
+  "guide": {
+    "title": "Private Sri Lanka tours with a chauffeur-guide",
+    "intro": "Every Roxaval Travels tour is private: your own air-conditioned vehicle, an English-speaking chauffeur-guide and a pace you choose. Start from a ready-made Sri Lanka tour package by length or travel style, then change anything you like.",
+    "groups": [
+      {
+        "title": "Sri Lanka honeymoon tours",
+        "text": "Romantic Sri Lanka honeymoon packages that bring together Sigiriya at sunset, the scenic train to Ella, whale watching in Mirissa and an evening walk around Galle Fort.",
+        "links": [
+          {
+            "slug": "sri-lanka-honeymoon-tour-10-days",
+            "label": "10-day Sri Lanka honeymoon tour"
+          },
+          {
+            "slug": "romantic-beach-escape",
+            "label": "Romantic Beach Escape (6 days)"
+          }
+        ]
+      },
+      {
+        "title": "Short Sri Lanka tours (3 to 5 days)",
+        "text": "Short private tours for a long weekend or a stopover, covering Kandy, Nuwara Eliya and the tea country, with the Pinnawala elephants on some itineraries.",
+        "links": [
+          {
+            "slug": "ceylon-escape-tour",
+            "label": "3-day Ceylon Escape Tour"
+          },
+          {
+            "slug": "hidden-gems-of-sri-lanka-tour",
+            "label": "4-day Hidden Gems tour"
+          },
+          {
+            "slug": "highlights-of-sri-lanka",
+            "label": "5-day Highlights of Sri Lanka"
+          }
+        ]
+      },
+      {
+        "title": "One-week Sri Lanka tours (6 to 8 days)",
+        "text": "A week is enough for the classic route: Sigiriya and the Cultural Triangle, Kandy, the hill country and a safari or a few days on the south coast.",
+        "links": [
+          {
+            "slug": "sri-lanka-highlights-tour",
+            "label": "6-day Sri Lanka Highlights Tour"
+          },
+          {
+            "slug": "sri-lanka-hill-country-tour",
+            "label": "7-day Hill Country Tour"
+          },
+          {
+            "slug": "classic-sri-lanka-8-days",
+            "label": "8-day Classic Sri Lanka tour"
+          }
+        ]
+      },
+      {
+        "title": "Longer Sri Lanka tours (12 to 15 days)",
+        "text": "With one to two weeks you can add the east coast or the south, slow down between stops and see the island in more depth.",
+        "links": [
+          {
+            "slug": "sri-lanka-grand-tour-12-days-private-round-trip",
+            "label": "12-day Grand Tour (private round trip)"
+          },
+          {
+            "slug": "sri-lankas-east-coast-paradise",
+            "label": "12-day East Coast Paradise (luxury)"
+          },
+          {
+            "slug": "sri-lanka-discovery-tour-15-days",
+            "label": "15-day Discovery Tour"
+          }
+        ]
+      }
+    ],
+    "outro": "None of these fits? Tell us your dates, group size and interests with the custom tour form below and our team will prepare a personal quotation."
   }
 }
