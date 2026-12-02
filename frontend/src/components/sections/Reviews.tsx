@@ -8,6 +8,7 @@ import { apiGetList } from '../../lib/api';
 import { SectionHeading } from '../ui/SectionHeading';
 import type { Review } from '../../types/review';
 import { copy } from '../../i18n';
+import { ReviewSource } from '../reviews/ReviewSource';
 
 const AUTOPLAY_INTERVAL = 4000;
 const SWIPE_THRESHOLD = 50;
@@ -123,7 +124,8 @@ export function Reviews() {
                   }
                   <div>
                     <p className="font-semibold text-forest">{name}</p>
-                    <p className="text-sm text-forest/60">{r.country || (r.source === 'tripadvisor' ? 'via Tripadvisor' : '')}</p>
+                    {r.country && <p className="text-sm text-forest/60">{r.country}</p>}
+                    <ReviewSource source={r.source} className="mt-1.5" />
                   </div>
                 </div>
               </motion.div>

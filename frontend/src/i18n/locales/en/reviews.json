@@ -32,5 +32,6 @@
     "sending": "Submitting…",
     "success": "Thank you. Your review has been submitted for approval and is not yet public.",
     "error": "We could not submit your review. Check your details, or try again later if you have submitted several times."
-  }
+  },
+  "reviewSource": "Review source"
 }

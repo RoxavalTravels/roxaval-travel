@@ -32,5 +32,6 @@
     "sending": "Envoi en cours…",
     "success": "Merci. Votre avis a été envoyé pour validation et n’est pas encore public.",
     "error": "Impossible d’envoyer votre avis. Vérifiez vos informations ou réessayez plus tard après plusieurs tentatives."
-  }
+  },
+  "reviewSource": "Source de l'avis"
 }

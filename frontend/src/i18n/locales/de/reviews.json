@@ -32,5 +32,6 @@
     "sending": "Wird gesendet…",
     "success": "Vielen Dank. Ihre Bewertung wird geprüft und ist noch nicht öffentlich.",
     "error": "Ihre Bewertung konnte nicht gesendet werden. Prüfen Sie Ihre Angaben oder versuchen Sie es nach mehreren Einsendungen später erneut."
-  }
+  },
+  "reviewSource": "Quelle der Bewertung"
 }

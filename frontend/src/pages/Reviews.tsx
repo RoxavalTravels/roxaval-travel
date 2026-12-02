@@ -17,6 +17,8 @@ import type { Review, ReviewStats } from '../types/review';
 const RATING_OPTIONS = [5, 4, 3, 2, 1];
 
 
+import { ReviewSource } from '../components/reviews/ReviewSource';
+
 function Stars({ rating, size = 'h-4 w-4' }: {rating: number;size?: string;}) {
   return (
     <div className="flex gap-0.5 text-gold">
@@ -42,9 +44,7 @@ function ReviewCard({ review, index }: {review: Review;index: number;}) {
             {review.country && <p className="text-xs text-forest/50">{review.country}</p>}
           </div>
         </div>
-        {review.source === 'tripadvisor' &&
-        <span className="shrink-0 rounded-full bg-[#34e0a1]/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#00695c]">{t('viaTripadvisor')}</span>
-        }
+        <ReviewSource source={review.source} className="shrink-0" />
       </div>
       <div className="mt-3"><Stars rating={review.rating} /></div>
       {review.title && <p className="mt-2 font-display text-base font-semibold text-forest">{copy(review.title)}</p>}

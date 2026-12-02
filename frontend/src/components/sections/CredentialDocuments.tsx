@@ -5,8 +5,9 @@ import { BadgeCheckIcon, ZoomInIcon, XIcon } from 'lucide-react';
 import { SectionHeading } from '../ui/SectionHeading';
 
 const DOCS = [
-{ key: 'Sltda', src: '/sltda-licence.webp', w: 1800, h: 1270, tilt: -2 },
-{ key: 'Slaito', src: '/slaito-certificate.webp', w: 1295, h: 1976, tilt: 2 }] as
+// Same display height for both (landscape licence, portrait certificate) so the pair looks balanced; mobile stacks them.
+{ key: 'Sltda', src: '/sltda-licence.webp', w: 1800, h: 1270, tilt: -2, img: 'w-full max-w-sm md:max-w-none md:h-72 md:w-auto lg:h-80' },
+{ key: 'Slaito', src: '/slaito-certificate.webp', w: 891, h: 1268, tilt: 2, img: 'mx-auto w-full max-w-[13rem] md:max-w-none md:h-72 md:w-auto lg:h-80' }] as
 const;
 
 export function CredentialDocuments() {
@@ -23,11 +24,11 @@ export function CredentialDocuments() {
   }, [open]);
 
   return (
-    <section className="relative overflow-hidden bg-cream py-20">
+    <section className="relative overflow-hidden bg-cream py-16">
       <div aria-hidden className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[40rem] -translate-x-1/2 rounded-full bg-emerald/10 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading eyebrow={t('docsEyebrow')} title={t('docsTitle')} subtitle={t('docsSubtitle')} />
-        <div className="mx-auto mt-14 grid max-w-5xl items-start gap-10 md:grid-cols-[1.5fr_1fr]">
+        <div className="mx-auto mt-10 flex max-w-5xl flex-col items-center gap-10 md:flex-row md:items-start md:justify-center md:gap-14">
           {DOCS.map((d, i) =>
           <motion.figure
             key={d.key}
@@ -36,27 +37,27 @@ export function CredentialDocuments() {
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.8, delay: i * 0.15, ease: 'easeOut' }}
             whileHover={{ y: -8, rotate: d.tilt / 2 }}
-            className="group">
+            className="group flex max-w-full flex-col">
               <button
               type="button"
               onClick={() => setOpen(i)}
               aria-label={`${t('docView')}: ${t(`doc${d.key}Title`)}`}
-              className="relative block w-full overflow-hidden rounded-2xl bg-white p-3 text-left shadow-lift ring-1 ring-forest/10 transition-shadow duration-300 hover:shadow-2xl">
+              className="relative block max-w-full overflow-hidden rounded-2xl bg-white p-2.5 text-left shadow-lift ring-1 ring-forest/10 transition-shadow duration-300 hover:shadow-2xl">
                 <div className="relative overflow-hidden rounded-lg">
                   <img src={d.src} alt={t(`doc${d.key}Title`)} width={d.w} height={d.h} loading="lazy" decoding="async"
-                  className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]" />
+                  className={`block h-auto transition-transform duration-700 group-hover:scale-[1.03] ${d.img}`} />
                   <span aria-hidden className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
                   <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-forest/85 px-3 py-1.5 text-xs font-medium text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100 max-md:opacity-100">
                     <ZoomInIcon className="h-3.5 w-3.5" />{t('docView')}
                   </span>
                 </div>
               </button>
-              <figcaption className="mt-5 px-1">
+              <figcaption className="mt-4 w-0 min-w-full px-1 text-center">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald/10 px-3 py-1 text-xs font-semibold text-emerald">
                   <BadgeCheckIcon className="h-4 w-4" />{t('docVerified')}
                 </span>
-                <h3 className="mt-3 font-display text-lg font-semibold text-forest">{t(`doc${d.key}Title`)}</h3>
-                <p className="mt-1 text-sm text-forest/60">{t(`doc${d.key}Meta`)}</p>
+                <h3 className="mt-3 font-display text-base font-semibold text-forest sm:text-lg">{t(`doc${d.key}Title`)}</h3>
+                <p className="mt-1 text-xs text-forest/60 sm:text-sm">{t(`doc${d.key}Meta`)}</p>
               </figcaption>
             </motion.figure>
           )}
