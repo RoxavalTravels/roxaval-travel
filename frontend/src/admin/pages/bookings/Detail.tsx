@@ -9,6 +9,7 @@ import { PageHeader } from '../../components/PageHeader';
 import { StatusBadge } from '../../components/StatusBadge';
 import { TextField, NumberField, SelectField, TextAreaField } from '../../components/fields/Fields';
 import { HotelVouchersPanel } from '../../components/HotelVouchersPanel';
+import { WhatsAppPanel } from '../../components/WhatsAppPanel';
 
 interface PaymentItem {
   _id: string;
@@ -613,6 +614,10 @@ export function AdminBookingDetail() {
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="mt-6">
+        <WhatsAppPanel bookingId={id!} bookingStatus={booking.status} />
       </div>
 
       <div className="mt-6">
