@@ -59,7 +59,25 @@
     "relatedPackages": "Related Packages",
     "viewAll": "View All",
     "notFound": "Tour package not found",
-    "backToPackages": "Back to Tour Packages"
+    "backToPackages": "Back to Tour Packages",
+    "facts": {
+      "factsTitle": "{{name}} at a glance",
+      "factsText": "{{name}} is a {{days}}-day, {{nights}}-night tour of Sri Lanka covering {{places}}. It suits {{min}} to {{max}} travellers and is arranged by Roxaval Travels.",
+      "factsPrivate": "It is a private tour with your own driver, so the pace, hotels and travel dates can be adjusted to you.",
+      "faqTitle": "Common questions about {{name}}",
+      "q1": "How many days is {{name}}?",
+      "a1": "{{name}} takes {{days}} days and {{nights}} nights, with a day-by-day plan.",
+      "q2": "Which places does {{name}} visit?",
+      "a2": "The tour passes through {{places}}.",
+      "q3": "Is {{name}} a private tour?",
+      "a3": "Yes. It is arranged as a private tour with your own driver, and Roxaval Travels can adjust the hotels, pace and dates to suit you.",
+      "q4": "What is included in {{name}}?",
+      "a4": "Included: {{included}}. Not included: {{excluded}}.",
+      "q5": "How do I book {{name}} or get a quotation?",
+      "a5": "Send us your travel dates and group size through the enquiry form or WhatsApp, and our team will prepare a personal quotation for you.",
+      "q6": "Can I change the itinerary?",
+      "a6": "Yes. Every Roxaval trip is tailor-made, so we can add or remove stops, change hotels or make the trip longer."
+    }
   },
   "guide": {
     "title": "Private Sri Lanka tours with a chauffeur-guide",

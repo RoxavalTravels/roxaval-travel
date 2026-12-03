@@ -59,7 +59,25 @@
     "relatedPackages": "Circuits Similaires",
     "viewAll": "Voir Tout",
     "notFound": "Circuit introuvable",
-    "backToPackages": "Retour aux Circuits"
+    "backToPackages": "Retour aux Circuits",
+    "facts": {
+      "factsTitle": "{{name}} en bref",
+      "factsText": "{{name}} est un circuit de {{days}} jours et {{nights}} nuits au Sri Lanka, qui traverse {{places}}. Il convient à {{min}} à {{max}} voyageurs et est organisé par Roxaval Travels.",
+      "factsPrivate": "C'est un circuit privé avec chauffeur dédié : le rythme, les hôtels et les dates de voyage peuvent être adaptés à vos souhaits.",
+      "faqTitle": "Questions fréquentes sur {{name}}",
+      "q1": "Combien de jours dure {{name}} ?",
+      "a1": "{{name}} dure {{days}} jours et {{nights}} nuits, avec un programme jour par jour.",
+      "q2": "Quels lieux {{name}} permet-il de visiter ?",
+      "a2": "Le circuit passe par {{places}}.",
+      "q3": "{{name}} est-il un circuit privé ?",
+      "a3": "Oui. Il est organisé en circuit privé avec chauffeur dédié, et Roxaval Travels adapte les hôtels, le rythme et les dates selon vos souhaits.",
+      "q4": "Qu'est-ce qui est inclus dans {{name}} ?",
+      "a4": "Inclus : {{included}}. Non inclus : {{excluded}}.",
+      "q5": "Comment réserver {{name}} ou obtenir un devis ?",
+      "a5": "Envoyez-nous vos dates de voyage et la taille de votre groupe via le formulaire de demande ou WhatsApp, et notre équipe vous enverra un devis personnalisé.",
+      "q6": "Puis-je modifier l'itinéraire ?",
+      "a6": "Oui. Chaque voyage Roxaval est sur mesure : nous pouvons ajouter ou retirer des étapes, changer d'hôtel ou allonger le séjour."
+    }
   },
   "guide": {
     "title": "Circuits privés au Sri Lanka avec chauffeur-guide",

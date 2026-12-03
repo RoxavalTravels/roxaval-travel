@@ -59,7 +59,25 @@
     "relatedPackages": "Ähnliche Reisepakete",
     "viewAll": "Alle Ansehen",
     "notFound": "Reisepaket nicht gefunden",
-    "backToPackages": "Zurück zu den Reisepaketen"
+    "backToPackages": "Zurück zu den Reisepaketen",
+    "facts": {
+      "factsTitle": "{{name}} auf einen Blick",
+      "factsText": "{{name}} ist eine {{days}}-tägige Sri-Lanka-Reise mit {{nights}} Übernachtungen und führt durch {{places}}. Sie eignet sich für {{min}} bis {{max}} Reisende und wird von Roxaval Travels organisiert.",
+      "factsPrivate": "Es ist eine Privatreise mit eigenem Fahrer, sodass Tempo, Hotels und Reisedaten an Sie angepasst werden können.",
+      "faqTitle": "Häufige Fragen zu {{name}}",
+      "q1": "Wie viele Tage dauert {{name}}?",
+      "a1": "{{name}} dauert {{days}} Tage und {{nights}} Nächte, mit einem Tag-für-Tag-Reiseverlauf.",
+      "q2": "Welche Orte besucht {{name}}?",
+      "a2": "Die Reise führt durch {{places}}.",
+      "q3": "Ist {{name}} eine Privatreise?",
+      "a3": "Ja. Sie wird als Privatreise mit eigenem Fahrer organisiert, und Roxaval Travels passt Hotels, Tempo und Reisedaten an Ihre Wünsche an.",
+      "q4": "Was ist bei {{name}} inklusive?",
+      "a4": "Inklusive: {{included}}. Nicht inklusive: {{excluded}}.",
+      "q5": "Wie buche ich {{name}} oder erhalte ein Angebot?",
+      "a5": "Senden Sie uns Reisedatum und Gruppengröße über das Anfrageformular oder WhatsApp, und unser Team erstellt Ihnen ein persönliches Angebot.",
+      "q6": "Kann ich den Reiseverlauf ändern?",
+      "a6": "Ja. Jede Reise von Roxaval ist individuell zusammengestellt, daher können wir Stopps hinzufügen oder streichen, Hotels wechseln oder die Reise verlängern."
+    }
   },
   "guide": {
     "title": "Private Sri-Lanka-Rundreisen mit Fahrer-Guide",

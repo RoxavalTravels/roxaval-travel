@@ -27,6 +27,7 @@ import { Seo } from '../components/seo/Seo';
 import { breadcrumbSchema, tourPackageSchema, truncateDescription } from '../lib/seo';
 import { LoadingState, ErrorState } from '../components/ui/StatusState';
 import { PackageCard } from '../components/packages/PackageCard';
+import { PackageFaq } from '../components/packages/PackageFaq';
 import { BreadcrumbBackRow } from '../components/layout/BreadcrumbBackRow';
 import { BookingModal } from '../components/booking/BookingModal';
 import { useAuth } from '../context/AuthContext';
@@ -316,6 +317,8 @@ export function TourPackageDetails() {
               </div>
             }
           </div>
+
+          <PackageFaq pkg={pkg} />
 
           {/* Reviews */}
           <section className="mt-10" aria-labelledby="package-reviews-title">
