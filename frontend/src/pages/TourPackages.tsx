@@ -87,7 +87,7 @@ export function TourPackages() {
             {t('eyebrow')}
           </span>
           <LocalizedHeading className="font-display mt-4 text-4xl font-semibold sm:text-6xl">{t('title')}</LocalizedHeading>
-          <p className="mt-4 text-cream/80">{t('subtitle')}</p>
+          <p className="mt-4 text-cream/95">{t('subtitle')}</p>
         </motion.div>
       </section>
 

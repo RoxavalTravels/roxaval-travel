@@ -80,7 +80,7 @@ export function Auth() {
       <BackButton className="mb-5" />
       <img src="/roxaval-icon-dark.png" alt="" className="mx-auto h-12 w-12 object-contain" />
       <LocalizedHeading className="mt-4 text-center font-display text-2xl font-semibold text-forest">{t(signup ? 'createAccount' : 'welcomeBack')}</LocalizedHeading>
-      <p className="mt-3 text-center text-sm text-forest/65">{t(signup ? 'registerSubtitle' : 'loginSubtitle')}</p>
+      <p className="mt-3 text-center text-sm text-forest/75">{t(signup ? 'registerSubtitle' : 'loginSubtitle')}</p>
       <div className="mt-5 flex gap-3">{[false, true].map(mode => <button key={String(mode)} type="button" disabled={busy} aria-pressed={signup === mode} onClick={() => { setSignup(mode); setTouched({}); setError(''); setPassword(''); setShow(false); }} className={`flex-1 rounded-full px-4 py-2 ${signup === mode ? 'bg-forest text-white' : 'bg-cream text-forest'}`}>{t(mode ? 'register' : 'login')}</button>)}</div>
       {error && <p id="auth-error" role="alert" className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
       <form noValidate onBlurCapture={event => { if (!(event.target instanceof HTMLInputElement)) return; const field = event.target.name as AuthField; if (['fullName', 'email', 'phone', 'password'].includes(field)) setTouched(previous => ({ ...previous, [field]: true })); }} onSubmit={submit} className="mt-6 space-y-4" aria-describedby={error ? 'auth-error' : undefined}>
@@ -97,16 +97,16 @@ export function Auth() {
             <input id="register-phone" {...fieldProps('phone')} name="phone" type="tel" autoComplete="tel-national" placeholder="77 123 4567" value={phone} onChange={e => changePhone(e.target.value)} required maxLength={32} disabled={busy} className={`${inputClass} !mt-0 min-w-0 flex-1`} />
           </div>
           {fieldError('phone')}
-          <p id="phone-help" className="mt-2 text-xs text-forest/60">{t('phoneHelp')}</p>
+          <p id="phone-help" className="mt-2 text-xs text-forest/75">{t('phoneHelp')}</p>
         </div>}
         <label className="block text-sm">{t('passwordPlaceholder')}<input {...fieldProps('password')} name="password" type={show ? 'text' : 'password'} autoComplete={signup ? 'new-password' : 'current-password'} value={password} onChange={e => setPassword(e.target.value)} required maxLength={signup ? 72 : 1024} disabled={busy} className={inputClass} /></label>
         {fieldError('password')}
         <button type="button" aria-pressed={show} onClick={() => setShow(!show)} className="text-sm text-emerald underline">{t(show ? 'hidePassword' : 'showPassword')}</button>
-        {signup && <p id="password-help" className="text-xs text-forest/60">{t('passwordHelp')}</p>}
+        {signup && <p id="password-help" className="text-xs text-forest/75">{t('passwordHelp')}</p>}
         <button disabled={busy} className="w-full rounded-full bg-gold px-6 py-3 font-semibold text-forest disabled:opacity-60">{t(busy ? 'working' : signup ? 'createAccountButton' : 'signIn')}</button>
       </form>
       <Link to="/auth/forgot-password" className="mt-5 block text-center text-sm text-emerald underline">{t('forgotPassword')}</Link>
-      {!signup && <p className="mt-3 text-center text-xs text-forest/60">{t('existingCodeAccount')}</p>}
+      {!signup && <p className="mt-3 text-center text-xs text-forest/75">{t('existingCodeAccount')}</p>}
     </div>
   </main>;
 }

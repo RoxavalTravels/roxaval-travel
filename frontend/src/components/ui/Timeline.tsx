@@ -26,7 +26,7 @@ export function Timeline({ stages, currentIndex, halted, haltedLabel, caption, c
           'bg-gold text-forest' :
           isDone ?
           'bg-emerald text-white' :
-          'border border-forest/20 text-forest/40';
+          'border border-forest/20 text-forest/75';
 
           const labelStyle = isHaltedHere ?
           'text-red-600' :

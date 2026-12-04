@@ -24,7 +24,7 @@ function ResultCard({ item }: {item: SearchResultItem;}) {
       </div>
       <div className="p-4">
         <p className="font-display text-base font-semibold text-forest">{item.title}</p>
-        {item.subtitle && <p className="mt-1 text-sm text-forest/60">{item.subtitle}</p>}
+        {item.subtitle && <p className="mt-1 text-sm text-forest/75">{item.subtitle}</p>}
       </div>
     </>;
 
@@ -87,12 +87,12 @@ export function SearchResults() {
         <div className="mx-auto max-w-2xl px-4">
           <LocalizedHeading className="font-display text-3xl font-semibold sm:text-4xl">{t('search.title')}</LocalizedHeading>
           <form onSubmit={submit} className="mt-6 flex items-center gap-2 rounded-full bg-white p-1.5 pl-5 shadow-lift">
-            <SearchIcon className="h-5 w-5 shrink-0 text-forest/40" />
+            <SearchIcon className="h-5 w-5 shrink-0 text-forest/75" />
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={t('search.placeholder')}
-              className="flex-1 bg-transparent px-2 py-2.5 text-sm text-forest outline-none placeholder:text-forest/40" />
+              className="flex-1 bg-transparent px-2 py-2.5 text-sm text-forest outline-none placeholder:text-forest/75" />
 
             <button type="submit" className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-forest transition-transform hover:scale-105">
               {t('search.submit')}
@@ -110,7 +110,7 @@ export function SearchResults() {
 
         {query.trim() && !loading && total > 0 &&
         <div className="space-y-14">
-            <p className="text-sm text-forest/60">{t('search.resultCount', { count: total, query })}</p>
+            <p className="text-sm text-forest/75">{t('search.resultCount', { count: total, query })}</p>
             {CATEGORIES.map(({ key, label, pick }) => {
               const items = pick(results);
               if (items.length === 0) return null;

@@ -71,14 +71,14 @@ export function CommentsSection({ blogId }: { blogId: string }) {
           </button>
         </form> :
 
-      <div className="mt-5 rounded-2xl bg-cream p-5 text-sm text-forest/60">
+      <div className="mt-5 rounded-2xl bg-cream p-5 text-sm text-forest/75">
           <Link to="/auth" className="font-semibold text-emerald hover:underline">{t('comments.loginLink')}</Link>{t('comments.loginSuffix')}
         </div>
       }
 
       <div className="mt-6 space-y-4">
         {!loading && comments.length === 0 &&
-        <p className="text-sm text-forest/40">{t('comments.empty')}</p>
+        <p className="text-sm text-forest/75">{t('comments.empty')}</p>
         }
         {comments.map((c) =>
         <div key={c._id} className="flex gap-3 rounded-2xl bg-white p-5 shadow-soft">
@@ -87,7 +87,7 @@ export function CommentsSection({ blogId }: { blogId: string }) {
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm font-semibold text-forest">{c.customer?.user?.fullName || t('comments.traveler')}</p>
                 <div className="flex items-center gap-2">
-                  <p className="shrink-0 text-xs text-forest/40">{formatDate(c.createdAt)}</p>
+                  <p className="shrink-0 text-xs text-forest/75">{formatDate(c.createdAt)}</p>
                   {(user?.role === 'admin' || user?.role === 'superadmin') &&
                 <button onClick={() => remove(c._id)} aria-label={t('comments.deleteAria')} className="text-forest/30 hover:text-red-500"><TrashIcon className="h-3.5 w-3.5" /></button>
                 }

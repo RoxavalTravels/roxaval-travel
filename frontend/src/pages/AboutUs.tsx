@@ -108,14 +108,14 @@ export function AboutUs() {
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6 }} className="rounded-3xl bg-forest p-8 text-white shadow-lift sm:p-10">
             <MapIcon className="h-8 w-8 text-gold" />
             <h2 className="font-display mt-5 text-2xl font-semibold">{t('missionTitle')}</h2>
-            <p className="mt-3 leading-relaxed text-cream/80">
+            <p className="mt-3 leading-relaxed text-cream/95">
               {t('missionText')}
             </p>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, delay: 0.1 }} className="rounded-3xl bg-emerald p-8 text-white shadow-lift sm:p-10">
             <StarIcon className="h-8 w-8 text-gold" />
             <h2 className="font-display mt-5 text-2xl font-semibold">{t('visionTitle')}</h2>
-            <p className="mt-3 leading-relaxed text-cream/80">
+            <p className="mt-3 leading-relaxed text-cream/95">
               {t('visionText')}
             </p>
           </motion.div>
@@ -154,7 +154,7 @@ export function AboutUs() {
                   }
                 </div>
                 <h3 className="mt-5 font-display text-base font-semibold text-forest">{c.label}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-forest/60">{c.desc}</p>
+                <p className="mt-2 text-sm leading-relaxed text-forest/75">{c.desc}</p>
               </motion.div>
             )}
           </div>
@@ -195,7 +195,7 @@ export function AboutUs() {
         <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
         <div className="relative z-10 mx-auto max-w-2xl px-4">
           <h2 className="font-display text-3xl font-semibold sm:text-4xl">{t('ctaTitle')}</h2>
-          <p className="mt-4 text-cream/80">{t('ctaSubtitle')}</p>
+          <p className="mt-4 text-cream/95">{t('ctaSubtitle')}</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link to="/packages#custom-tour" className="flex items-center gap-2 rounded-full bg-gold px-8 py-3.5 font-semibold text-forest shadow-soft transition-transform hover:scale-105">
               <SparklesIcon className="h-4 w-4" /> {t('planMyTour')}

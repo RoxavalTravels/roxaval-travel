@@ -320,8 +320,8 @@ export function CustomTourWizard() {
                 <div><label className="mb-2 block text-sm font-medium text-forest">{copy("Number of Days")}</label><input type="number" min={1} value={formData.days} onChange={(e) => setFormData({ ...formData, days: e.target.value })} placeholder={copy("e.g. 10")} className="w-full rounded-xl border border-forest/10 bg-cream/50 px-4 py-3 outline-none focus:border-emerald focus:ring-1 focus:ring-emerald" /></div>
                 <div className="grid grid-cols-3 gap-4">
                   <div><label className="mb-2 block text-sm font-medium text-forest">{copy("Adults")}</label><input type="number" min={1} value={formData.adults} onChange={(e) => setFormData({ ...formData, adults: Number(e.target.value) })} className="w-full rounded-xl border border-forest/10 bg-cream/50 px-4 py-3 outline-none focus:border-emerald focus:ring-1 focus:ring-emerald" /></div>
-                  <div><label className="mb-2 block text-sm font-medium text-forest">{copy("Children")} <span className="font-normal text-forest/40">(5-11)</span></label><input type="number" min={0} value={formData.children} onChange={(e) => setFormData({ ...formData, children: Number(e.target.value) })} className="w-full rounded-xl border border-forest/10 bg-cream/50 px-4 py-3 outline-none focus:border-emerald focus:ring-1 focus:ring-emerald" /></div>
-                  <div><label className="mb-2 block text-sm font-medium text-forest">{copy("Infants")} <span className="font-normal text-forest/40">{copy("(under 5)")}</span></label><input type="number" min={0} value={formData.infants} onChange={(e) => setFormData({ ...formData, infants: Number(e.target.value) })} className="w-full rounded-xl border border-forest/10 bg-cream/50 px-4 py-3 outline-none focus:border-emerald focus:ring-1 focus:ring-emerald" /></div>
+                  <div><label className="mb-2 block text-sm font-medium text-forest">{copy("Children")} <span className="font-normal text-forest/75">(5-11)</span></label><input type="number" min={0} value={formData.children} onChange={(e) => setFormData({ ...formData, children: Number(e.target.value) })} className="w-full rounded-xl border border-forest/10 bg-cream/50 px-4 py-3 outline-none focus:border-emerald focus:ring-1 focus:ring-emerald" /></div>
+                  <div><label className="mb-2 block text-sm font-medium text-forest">{copy("Infants")} <span className="font-normal text-forest/75">{copy("(under 5)")}</span></label><input type="number" min={0} value={formData.infants} onChange={(e) => setFormData({ ...formData, infants: Number(e.target.value) })} className="w-full rounded-xl border border-forest/10 bg-cream/50 px-4 py-3 outline-none focus:border-emerald focus:ring-1 focus:ring-emerald" /></div>
                 </div>
                 {formData.childAges.length > 0 &&
                 <div className="sm:col-span-2">
@@ -399,7 +399,7 @@ export function CustomTourWizard() {
             {step === 2 &&
             <div>
                 <p className="text-forest/70">{copy("What kind of experiences are you looking for?")}</p>
-                <p className="mb-6 text-xs text-forest/45">
+                <p className="mb-6 text-xs text-forest/75">
                   {formData.selectedDestinations.length > 0 ?
                 copy("Showing activities available in your selected destinations.") :
                 copy("Pick destinations in the previous step to narrow this list down.")}
@@ -503,9 +503,9 @@ export function CustomTourWizard() {
             {step === 5 &&
             <div className="space-y-5">
                 <div className="rounded-2xl bg-cream/60 p-5">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-forest/40">{copy("Submitting as")}</p>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-forest/75">{copy("Submitting as")}</p>
                   <p className="mt-1 font-semibold text-forest">{user.fullName}</p>
-                  <p className="text-sm text-forest/60">{user.email}</p>
+                  <p className="text-sm text-forest/75">{user.email}</p>
                 </div>
                 <dl className="grid gap-3 sm:grid-cols-2 text-sm">
                   <div><dt className="text-forest/70">{copy("Arrival")}</dt><dd className="font-medium text-forest">{formData.arrivalDate || '-'} · {formData.days} {copy("days")}</dd></div>
@@ -522,7 +522,7 @@ export function CustomTourWizard() {
 
                 <div>
                   <label className="mb-3 block font-semibold text-forest">{copy("Special Requests & Notes")}</label>
-                  <p className="mb-4 text-sm text-forest/60">{copy("Dietary requirements, special occasions, wheelchair access, or any specific places you want to ensure are included.")}</p>
+                  <p className="mb-4 text-sm text-forest/75">{copy("Dietary requirements, special occasions, wheelchair access, or any specific places you want to ensure are included.")}</p>
                   <textarea rows={4} value={formData.specialRequests} onChange={(e) => setFormData({ ...formData, specialRequests: e.target.value })} className="w-full rounded-2xl border border-forest/10 bg-cream/50 p-4 outline-none focus:border-emerald focus:ring-1 focus:ring-emerald" placeholder={copy("Tell us more about your dream trip...")}></textarea>
                 </div>
 

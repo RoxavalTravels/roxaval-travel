@@ -12,7 +12,7 @@ export function NotesBlock({ text }: { text?: string }) {
       {blocks.map((block, i) => {
         const lines = block.split('\n').filter(Boolean);
         if (lines.length === 1) {
-          return <p key={i} className="text-xs leading-relaxed text-forest/60">{lines[0]}</p>;
+          return <p key={i} className="text-xs leading-relaxed text-forest/75">{lines[0]}</p>;
         }
         const [heading, ...rest] = lines;
         return (

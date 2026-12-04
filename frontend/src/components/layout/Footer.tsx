@@ -61,7 +61,7 @@ export function Footer() {
           <div className="relative flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white">{t('footer.newsletterTitle')}</h2>
-              <p className="mt-2 text-cream/80 text-sm">{t('footer.newsletterSubtitle')}</p>
+              <p className="mt-2 text-cream/95 text-sm">{t('footer.newsletterSubtitle')}</p>
             </div>
             {status === 'submitted' ?
             <div className="flex items-center gap-2 rounded-full bg-white/10 px-6 py-3.5 text-sm font-semibold text-white">
@@ -174,8 +174,8 @@ export function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-cream/50">{t('footer.copyright', { year: new Date().getFullYear() })}</p>
-          <p className="text-xs text-cream/50">{t('footer.tagline')}</p>
+          <p className="text-xs text-cream/70">{t('footer.copyright', { year: new Date().getFullYear() })}</p>
+          <p className="text-xs text-cream/70">{t('footer.tagline')}</p>
         </div>
       </div>
     </footer>);

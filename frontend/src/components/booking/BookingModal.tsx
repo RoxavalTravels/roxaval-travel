@@ -169,7 +169,7 @@ export function BookingModal({ open, onClose, source, onSuccess }: BookingModalP
             }
           </div>
           <div className="mt-2 flex items-center justify-between border-t border-forest/10 pt-2">
-            <span className="text-forest/60">{t('modal.estimatedTotal')}</span>
+            <span className="text-forest/75">{t('modal.estimatedTotal')}</span>
             <span className="font-display text-lg font-semibold text-forest">{formatMoney(estimatedTotal, source.currency)}</span>
           </div>
         </div>

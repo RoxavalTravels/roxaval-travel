@@ -45,7 +45,7 @@ export function CoreValues() {
                   <v.icon className="h-7 w-7" />
                 </div>
                 <h3 className="mt-5 font-display text-lg font-semibold text-forest">{t(`coreValues.${v.key}Title`)}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-forest/65">{t(`coreValues.${v.key}Text`)}</p>
+                <p className="mt-2 text-sm leading-relaxed text-forest/75">{t(`coreValues.${v.key}Text`)}</p>
               </div>
             </motion.div>
           )}

@@ -87,7 +87,7 @@ export function TermsConditions() {
             <button
               key={s.id}
               onClick={() => scrollTo(s.id)}
-              className={`block w-full rounded-xl px-3.5 py-2.5 text-left text-sm transition-colors ${active === s.id ? 'bg-emerald/10 font-semibold text-emerald-dark' : 'text-forest/60 hover:bg-cream'}`}>
+              className={`block w-full rounded-xl px-3.5 py-2.5 text-left text-sm transition-colors ${active === s.id ? 'bg-emerald/10 font-semibold text-emerald-dark' : 'text-forest/75 hover:bg-cream'}`}>
 
                 {s.title}
               </button>

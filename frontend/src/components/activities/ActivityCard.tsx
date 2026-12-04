@@ -40,9 +40,9 @@ export function ActivityCard({ activity, index = 0 }: ActivityCardProps) {
 
       <div className="flex flex-1 flex-col p-6">
         <h3 className="font-display text-xl font-semibold text-forest">{activity.name}</h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-forest/65 line-clamp-2">{activity.description}</p>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-forest/75 line-clamp-2">{activity.description}</p>
 
-        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-forest/60">
+        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-forest/75">
           {activity.location &&
           <span className="inline-flex items-center gap-1"><MapPinIcon className="h-3.5 w-3.5" /> {activity.location}</span>
           }

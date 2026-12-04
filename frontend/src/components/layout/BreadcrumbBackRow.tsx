@@ -34,7 +34,7 @@ export function BreadcrumbBackRow({ breadcrumbs, className = '', fallback = '/' 
   };
 
   return (
-    <div className={`flex items-center gap-2 text-xs font-medium text-cream/80 ${className}`}>
+    <div className={`flex items-center gap-2 text-xs font-medium text-cream/95 ${className}`}>
       <button onClick={goBack} className="flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-2 backdrop-blur transition-colors hover:bg-white/25">
         <ArrowLeftIcon className="h-3.5 w-3.5" /> {t('buttons.back')}
       </button>

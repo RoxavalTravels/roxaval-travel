@@ -49,7 +49,7 @@ export function Packages() {
 
         {loading ?
         <div className="mt-14 grid h-64 place-items-center">
-            <Loader2Icon className="h-6 w-6 animate-spin text-forest/40" />
+            <Loader2Icon className="h-6 w-6 animate-spin text-forest/75" />
           </div> :
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -111,7 +111,7 @@ export function ContactUs() {
                 <CheckIcon className="h-8 w-8" />
               </div>
               <h2 className="font-display mt-5 text-2xl font-semibold text-forest">{t('messageSentTitle')}</h2>
-              <p className="mt-2 max-w-sm text-sm text-forest/60">{t('messageSentBody')}</p>
+              <p className="mt-2 max-w-sm text-sm text-forest/75">{t('messageSentBody')}</p>
               <button onClick={() => setSubmitted(false)} className="mt-6 rounded-full border border-forest/15 px-6 py-2.5 text-sm font-semibold text-forest hover:bg-cream">{t('sendAnother')}</button>
             </div> :
 
@@ -203,7 +203,7 @@ export function ContactUs() {
                 <span className="font-semibold text-forest">{f.q}</span>
                 <ChevronDownIcon className={`h-4 w-4 shrink-0 text-forest/70 transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
               </button>
-              {openFaq === i && <p className="px-6 pb-4 text-sm leading-relaxed text-forest/65">{f.a}</p>}
+              {openFaq === i && <p className="px-6 pb-4 text-sm leading-relaxed text-forest/75">{f.a}</p>}
             </div>
           )}
         </div>

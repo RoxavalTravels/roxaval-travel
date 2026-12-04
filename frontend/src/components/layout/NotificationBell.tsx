@@ -101,7 +101,7 @@ export function NotificationBell() {
             }
             </div>
             <div className="max-h-80 overflow-y-auto">
-              {notifications.length === 0 && <p className="p-4 text-center text-xs text-forest/40">{t('notifications.empty')}</p>}
+              {notifications.length === 0 && <p className="p-4 text-center text-xs text-forest/75">{t('notifications.empty')}</p>}
               {notifications.map((n) => {
             const meta = notificationTypeMeta(n.type);
             const Icon = meta.icon;
@@ -111,13 +111,13 @@ export function NotificationBell() {
                 onClick={() => openNotification(n)}
                 className={`flex w-full items-start gap-2.5 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-cream ${!n.isRead ? 'bg-cream/60' : ''}`}>
 
-                  <span className="relative mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-forest/60">
+                  <span className="relative mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-forest/75">
                     <Icon className="h-3.5 w-3.5" />
                     {!n.isRead && <span className={`absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full ring-2 ring-white ${meta.dot}`} />}
                   </span>
                   <span className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-forest">{customerNotification(n).title}</p>
-                    <p className="mt-0.5 line-clamp-2 text-xs text-forest/60">{customerNotification(n).message}</p>
+                    <p className="mt-0.5 line-clamp-2 text-xs text-forest/75">{customerNotification(n).message}</p>
                   </span>
                 </button>);
 

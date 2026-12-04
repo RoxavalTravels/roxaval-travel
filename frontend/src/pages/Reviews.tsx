@@ -48,8 +48,8 @@ function ReviewCard({ review, index }: {review: Review;index: number;}) {
       </div>
       <div className="mt-3"><Stars rating={review.rating} /></div>
       {review.title && <p className="mt-2 font-display text-base font-semibold text-forest">{copy(review.title)}</p>}
-      <p className="mt-2 text-sm leading-relaxed text-forest/65">{copy(review.text)}</p>
-      <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-forest/5 pt-3 text-xs text-forest/45">
+      <p className="mt-2 text-sm leading-relaxed text-forest/75">{copy(review.text)}</p>
+      <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-forest/5 pt-3 text-xs text-forest/75">
         {review.tourPackage?.name && <span className="flex items-center gap-1.5"><PackageIcon className="h-3.5 w-3.5" /> {review.tourPackage.name}</span>}
         <span className="flex items-center gap-1.5"><CalendarIcon className="h-3.5 w-3.5" /> {formatDate(review.createdAt)}</span>
       </div>
@@ -107,11 +107,11 @@ export function Reviews() {
                 const pct = stats.totalReviews > 0 ? count / stats.totalReviews * 100 : 0;
                 return (
                   <div key={r} className="flex items-center gap-3 text-sm">
-                    <span className="w-10 shrink-0 text-forest/60">{t('starRow', { count: r })}</span>
+                    <span className="w-10 shrink-0 text-forest/75">{t('starRow', { count: r })}</span>
                     <div className="h-2 flex-1 overflow-hidden rounded-full bg-forest/5">
                       <div className="h-full rounded-full bg-gold" style={{ width: `${pct}%` }} />
                     </div>
-                    <span className="w-8 shrink-0 text-right text-xs text-forest/40">{count}</span>
+                    <span className="w-8 shrink-0 text-right text-xs text-forest/75">{count}</span>
                   </div>);
 
               })}
@@ -147,7 +147,7 @@ export function Reviews() {
 
         <div className="mt-14 flex flex-col items-center gap-3 rounded-3xl border border-forest/10 bg-white p-8 text-center shadow-soft">
           <p className="font-display text-lg font-semibold text-forest">{t('tripadvisorTitle')}</p>
-          <p className="max-w-md text-sm text-forest/60">{t('tripadvisorSubtitle')}</p>
+          <p className="max-w-md text-sm text-forest/75">{t('tripadvisorSubtitle')}</p>
           <a
             href="https://www.tripadvisor.com/Attraction_Review-g293962-d27987234-Reviews-Roxaval_Travels-Colombo_Western_Province.html"
             target="_blank"

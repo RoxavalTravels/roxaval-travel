@@ -289,9 +289,9 @@ export function Navbar() {
 
             })}
               <div className="pt-2 mt-2 border-t border-white/10">
-                <p className="px-4 py-2 text-[11px] uppercase tracking-widest text-cream/50">{t('nav.explore')}</p>
+                <p className="px-4 py-2 text-[11px] uppercase tracking-widest text-cream/70">{t('nav.explore')}</p>
                 {exploreLinks.map((l) =>
-              <Link key={l.label} to={l.href} onClick={() => setMobileOpen(false)} className="block px-4 py-2.5 text-sm text-cream/80 rounded-xl hover:bg-white/5">
+              <Link key={l.label} to={l.href} onClick={() => setMobileOpen(false)} className="block px-4 py-2.5 text-sm text-cream/95 rounded-xl hover:bg-white/5">
                     {l.label}
                   </Link>
               )}
@@ -304,7 +304,7 @@ export function Navbar() {
                     </span>
                     <div>
                       <p className="text-sm font-semibold text-white">{user.fullName}</p>
-                      <p className="text-xs text-cream/50">{user.email}</p>
+                      <p className="text-xs text-cream/70">{user.email}</p>
                     </div>
                   </div>
                   {userMenuLinks.map((item) =>

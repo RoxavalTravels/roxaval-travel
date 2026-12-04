@@ -145,7 +145,7 @@ export function TourPackageDetails() {
 
               {pkg.name}
             </LocalizedMotionHeading>
-            <p className="mt-3 flex items-center gap-2 text-cream/80">
+            <p className="mt-3 flex items-center gap-2 text-cream/95">
               <ClockIcon className="h-4 w-4" /> {t('detail.durationLabel', { days: pkg.durationDays, nights: pkg.durationNights })}
               {pkg.destinations.length > 0 && <span>• {pkg.destinations.map((d) => d.name).join(', ')}</span>}
             </p>
@@ -219,16 +219,16 @@ export function TourPackageDetails() {
                           </div>
                       }
                         <ContentParagraphs text={body} />
-                        {!!day.activities?.length && <div className="mt-3"><h4 className="text-sm font-semibold">{t('detail.activities')}</h4><ul className="mt-1 list-inside list-disc text-sm text-forest/65">{day.activities.map(activity => <li key={activity._id}>{activity.name}</li>)}</ul></div>}
+                        {!!day.activities?.length && <div className="mt-3"><h4 className="text-sm font-semibold">{t('detail.activities')}</h4><ul className="mt-1 list-inside list-disc text-sm text-forest/75">{day.activities.map(activity => <li key={activity._id}>{activity.name}</li>)}</ul></div>}
                         {(day.hotel || day.meals && day.meals.length > 0) &&
                       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 border-t border-forest/8 pt-3.5">
                             {day.hotel &&
-                        <p className="flex items-center gap-1.5 text-xs font-medium text-forest/55">
+                        <p className="flex items-center gap-1.5 text-xs font-medium text-forest/75">
                                 <BedDoubleIcon className="h-3.5 w-3.5 text-forest/35" /> {t('detail.overnightAt', { hotel: day.hotel.name })}
                               </p>
                         }
                             {day.meals && day.meals.length > 0 &&
-                        <p className="flex items-center gap-1.5 text-xs font-medium text-forest/55">
+                        <p className="flex items-center gap-1.5 text-xs font-medium text-forest/75">
                                 <UtensilsIcon className="h-3.5 w-3.5 text-forest/35" /> {day.meals.map(meal => copy(meal)).join(', ')}
                               </p>
                         }
@@ -324,7 +324,7 @@ export function TourPackageDetails() {
           <section className="mt-10" aria-labelledby="package-reviews-title">
               <h2 id="package-reviews-title" className="font-display text-2xl font-semibold text-forest">{t('detail.reviews')}</h2>
               <GuestReviewForm key={pkg._id} tourPackage={pkg._id} />
-              {reviewError ? <p role="alert" className="mt-4 text-sm text-forest/60">{copy('Reviews are temporarily unavailable. Please try again later.')}</p> : reviews.length === 0 && <p className="mt-4 rounded-3xl bg-white p-6 text-sm text-forest/60">{copy('No reviews yet')}</p>}
+              {reviewError ? <p role="alert" className="mt-4 text-sm text-forest/75">{copy('Reviews are temporarily unavailable. Please try again later.')}</p> : reviews.length === 0 && <p className="mt-4 rounded-3xl bg-white p-6 text-sm text-forest/75">{copy('No reviews yet')}</p>}
               <div className="mt-4 space-y-4">
                 {reviews.map((r) =>
               <div key={r._id} className="rounded-3xl bg-white p-6 shadow-soft">
@@ -350,10 +350,10 @@ export function TourPackageDetails() {
                 <p className="font-display text-3xl font-bold">
                   {formatMoney(displayPrice, pkg.currency)}
                   {pkg.discountPrice != null && pkg.discountPrice < pkg.price &&
-                  <span className="ml-2 text-base font-normal text-cream/50 line-through">{formatMoney(pkg.price, pkg.currency)}</span>
+                  <span className="ml-2 text-base font-normal text-cream/70 line-through">{formatMoney(pkg.price, pkg.currency)}</span>
                   }
                 </p>
-                <p className="mt-1 text-xs uppercase tracking-wide text-cream/60">{t('detail.perPerson', { min: pkg.minTravelers, max: pkg.maxTravelers })}</p>
+                <p className="mt-1 text-xs uppercase tracking-wide text-cream/70">{t('detail.perPerson', { min: pkg.minTravelers, max: pkg.maxTravelers })}</p>
               </> :
 
             <p className="font-display text-xl font-semibold">{t('detail.contactForPricing')}</p>

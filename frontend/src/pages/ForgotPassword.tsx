@@ -45,7 +45,7 @@ export function ForgotPassword() {
         </Link>
 
         <LocalizedHeading className="font-display mt-5 text-2xl font-semibold text-forest">{t('forgot.title')}</LocalizedHeading>
-        <p className="mt-1.5 text-sm text-forest/55">{t('forgot.subtitle')}</p>
+        <p className="mt-1.5 text-sm text-forest/75">{t('forgot.subtitle')}</p>
 
         {sent ?
         <div className="mt-8 flex flex-col items-center gap-3 rounded-2xl bg-cream p-6 text-center">

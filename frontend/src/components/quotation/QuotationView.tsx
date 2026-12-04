@@ -280,7 +280,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
   };
 
   if (loading && !request) {
-    return <div className="grid min-h-screen place-items-center bg-cream"><Loader2Icon className="h-6 w-6 animate-spin text-forest/40" /></div>;
+    return <div className="grid min-h-screen place-items-center bg-cream"><Loader2Icon className="h-6 w-6 animate-spin text-forest/75" /></div>;
   }
   if (!request?.itinerary) {
     return <div className="grid min-h-screen place-items-center bg-cream text-sm text-forest/70">{t('notReady')}</div>;
@@ -422,7 +422,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
                         <p className="text-sm font-semibold text-forest">{a.activity?.name}</p>
                         <p className="text-[11px] font-medium uppercase tracking-wide text-emerald">{a.activity?.category || t('sightseeing')}</p>
                         <p className="mt-0.5 text-xs text-forest/70">{t('forTravelers')} {a.adultCount} {t('adults')}{a.childCount ? `, ${a.childCount} ${t('children')}` : ''}{a.infantCount ? `, ${a.infantCount} ${t('infants')}` : ''}</p>
-                        {a.activity?.description && <p className="mt-1 text-xs leading-relaxed text-forest/60 line-clamp-3">{a.activity.description}</p>}
+                        {a.activity?.description && <p className="mt-1 text-xs leading-relaxed text-forest/75 line-clamp-3">{a.activity.description}</p>}
                       </div>
                     </div>
                   )}
@@ -481,11 +481,11 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
                                 {(opt.roomTypeRef?.name || opt.roomType) && <> · {t('room')}: {opt.roomTypeRef?.name || opt.roomType}</>}
                                 {opt.mealPlan && <> · {opt.mealPlan}</>}
                               </p>
-                              {opt.hotel.description && <p className="mt-1 text-xs leading-relaxed text-forest/60 line-clamp-3">{opt.hotel.description}</p>}
+                              {opt.hotel.description && <p className="mt-1 text-xs leading-relaxed text-forest/75 line-clamp-3">{opt.hotel.description}</p>}
                             </div>
                           </div>
                         ) : (
-                          <p className="text-xs text-forest/40 italic">No hotel assigned for this option</p>
+                          <p className="text-xs text-forest/75 italic">No hotel assigned for this option</p>
                         )}
                       </div>
                     );
@@ -505,7 +505,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
                           {roomTypeName(d) && <> · {t('room')}: {roomTypeName(d)}</>}
                           {d.mealPlan && <> · {d.mealPlan}</>}
                         </p>
-                        {d.hotel.description && <p className="mt-1 text-xs leading-relaxed text-forest/60 line-clamp-3">{d.hotel.description}</p>}
+                        {d.hotel.description && <p className="mt-1 text-xs leading-relaxed text-forest/75 line-clamp-3">{d.hotel.description}</p>}
                       </div>
                     </div>
                   }
@@ -524,7 +524,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
                 <div className="min-w-0">
                   <p className="flex items-center gap-1.5 text-sm font-semibold text-forest"><CarIcon className="h-3.5 w-3.5 text-emerald" /> {t('vehicle')}</p>
                   <p className="mt-1 text-sm text-forest">{itin.vehicle.name}</p>
-                  <p className="mt-0.5 text-xs text-forest/60">
+                  <p className="mt-0.5 text-xs text-forest/75">
                     {itin.vehicle.type}
                     {Boolean(itin.vehicle.capacity) && <> · {t('seats', { count: itin.vehicle.capacity })}</>}
                     {itin.vehicle.driverIncluded !== false && <> · {t('withDriver')}</>}
@@ -539,10 +539,10 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
                   <p className="flex items-center gap-1.5 text-sm font-semibold text-forest"><UsersIcon className="h-3.5 w-3.5 text-emerald" /> {t('tourGuide')}</p>
                   <p className="mt-1 text-sm text-forest">{itin.tourGuide.name}</p>
                   {Boolean(itin.tourGuide.languages?.length) &&
-              <p className="mt-0.5 flex items-center gap-1.5 text-xs text-forest/60"><LanguagesIcon className="h-3 w-3" /> {itin.tourGuide.languages!.join(', ')}</p>
+              <p className="mt-0.5 flex items-center gap-1.5 text-xs text-forest/75"><LanguagesIcon className="h-3 w-3" /> {itin.tourGuide.languages!.join(', ')}</p>
               }
                   {Boolean(itin.tourGuide.yearsExperience) &&
-              <p className="mt-0.5 text-xs text-forest/60">{t('yearsExperience', { count: itin.tourGuide.yearsExperience })}</p>
+              <p className="mt-0.5 text-xs text-forest/75">{t('yearsExperience', { count: itin.tourGuide.yearsExperience })}</p>
               }
                 </div>
               </div>
@@ -663,7 +663,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
                 {confirmedOption ? '✓ Your Selected Option' : 'Choose Your Preferred Hotel Tier'}
               </p>
               {confirmedOption && (
-                <p className="mt-1 text-xs text-forest/60">
+                <p className="mt-1 text-xs text-forest/75">
                   You selected <span className="font-semibold text-emerald">Option {confirmedOption}: {itin.hotelOptionLabels[confirmedOption]}</span>. You can change your selection before confirming the tour.
                 </p>
               )}
@@ -719,13 +719,13 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
             {itin.visaRequirements &&
               <div>
                 <p className="font-display text-sm font-semibold text-forest">{t('visaRequirements')}</p>
-                <p className="mt-2 text-xs leading-relaxed text-forest/60">{itin.visaRequirements}</p>
+                <p className="mt-2 text-xs leading-relaxed text-forest/75">{itin.visaRequirements}</p>
               </div>
             }
             {itin.travelInsurance &&
               <div>
                 <p className="font-display text-sm font-semibold text-forest">{t('travelInsurance')}</p>
-                <p className="mt-2 text-xs leading-relaxed text-forest/60">{itin.travelInsurance}</p>
+                <p className="mt-2 text-xs leading-relaxed text-forest/75">{itin.travelInsurance}</p>
               </div>
             }
           </div>

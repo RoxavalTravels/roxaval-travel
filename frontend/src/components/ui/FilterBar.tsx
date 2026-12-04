@@ -42,7 +42,7 @@ export function FilterBar({
   return (
     <div className="flex flex-col gap-4 rounded-3xl bg-white p-5 shadow-soft sm:p-6">
       <div className="relative">
-        <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-forest/40" />
+        <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-forest/75" />
         <input
           type="text"
           value={search}

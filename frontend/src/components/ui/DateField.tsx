@@ -77,7 +77,7 @@ export function DateField({ value, onChange, min, max, required, placeholder = '
         required={required}
         className={`${baseClassName} pr-10`} />
 
-      <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-forest/40">
+      <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-forest/75">
         <CalendarIcon className="h-4 w-4" />
       </div>
       {/*

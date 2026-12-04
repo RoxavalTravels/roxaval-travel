@@ -54,7 +54,7 @@ export function ResetPassword() {
         <BackButton className="mb-5" />
 
         <LocalizedHeading className="font-display text-2xl font-semibold text-forest">{t('reset.title')}</LocalizedHeading>
-        <p className="mt-1.5 text-sm text-forest/55">{t('reset.subtitle')}</p>
+        <p className="mt-1.5 text-sm text-forest/75">{t('reset.subtitle')}</p>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
           <div className="relative">

@@ -52,7 +52,7 @@ export function RecentActivityFeed() {
           const Icon = meta.icon;
           const row = (
             <div className="flex items-start gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-cream">
-              <span className="relative mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-cream text-forest/60">
+              <span className="relative mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-cream text-forest/75">
                 <Icon className="h-4 w-4" />
                 {n.isRead ?
                 <span className="absolute -bottom-1 -right-1 grid h-4 w-4 place-items-center rounded-full bg-emerald text-white">

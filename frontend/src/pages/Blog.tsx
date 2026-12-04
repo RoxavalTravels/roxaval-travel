@@ -34,7 +34,7 @@ function ArticleCard({ post, large = false }: {post: BlogListItem;large?: boolea
           <span className="flex items-center gap-1"><CalendarIcon className="h-3.5 w-3.5" /> {formatDate(post.publishedAt || post.createdAt)}</span>
         </div>
         <h2 className={`font-display mt-3 font-semibold text-forest transition-colors group-hover:text-emerald ${large ? 'text-2xl' : 'text-lg'}`}>{post.title}</h2>
-        <p className="mt-2 line-clamp-2 text-sm text-forest/60">{post.excerpt}</p>
+        <p className="mt-2 line-clamp-2 text-sm text-forest/75">{post.excerpt}</p>
       </div>
     </Link>);
 
@@ -51,7 +51,7 @@ function SidebarList({ title, icon: Icon, posts }: {title: string;icon: React.Co
             <OptImg w={160} src={resolveImage(p.featuredImage)} alt={p.title} className="h-14 w-14 shrink-0 rounded-xl object-cover" />
             <div>
               <p className="text-sm font-medium text-forest transition-colors group-hover:text-emerald line-clamp-2">{p.title}</p>
-              <p className="mt-1 text-xs text-forest/40">{formatDate(p.publishedAt || p.createdAt)}</p>
+              <p className="mt-1 text-xs text-forest/75">{formatDate(p.publishedAt || p.createdAt)}</p>
             </div>
           </Link>
         )}
@@ -92,7 +92,7 @@ export function Blog() {
           <BackButton className="mb-6" />
           <p className="text-center text-xs font-semibold uppercase tracking-[0.35em] text-gold">{t('list.storiesGuides')}</p>
           <LocalizedHeading className="mt-3 text-center font-display text-4xl font-semibold text-forest sm:text-5xl">{t('list.pageTitle')}</LocalizedHeading>
-          <p className="mx-auto mt-3 max-w-xl text-center font-display text-base italic text-forest/55">{t('list.pageSubtitle')}</p>
+          <p className="mx-auto mt-3 max-w-xl text-center font-display text-base italic text-forest/75">{t('list.pageSubtitle')}</p>
 
           {featured &&
           <motion.div initial={isInitialPublicRoute() ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mt-12 grid gap-8 overflow-hidden rounded-[2rem] bg-cream shadow-lift lg:grid-cols-2">
@@ -102,7 +102,7 @@ export function Blog() {
               <div className="flex flex-col justify-center p-8 sm:p-12">
                 <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-gold/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-forest"><FlameIcon className="h-3.5 w-3.5 text-gold" /> {t('list.featuredStory')}</span>
                 <Link to={`/blog/${featured.slug}`} className="mt-4 font-display text-2xl font-semibold leading-snug text-forest transition-colors hover:text-emerald sm:text-3xl">{featured.title}</Link>
-                <p className="mt-3 font-display text-base italic leading-relaxed text-forest/60">{featured.excerpt}</p>
+                <p className="mt-3 font-display text-base italic leading-relaxed text-forest/75">{featured.excerpt}</p>
                 <Link to={`/blog/${featured.slug}`} className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-emerald">
                   {t('list.readFullStory')} <ArrowRightIcon className="h-4 w-4" />
                 </Link>

@@ -63,7 +63,7 @@ export function Stats() {
             className="text-center">
 
               <AnimatedStat value={s.value} />
-              <p className="mt-1 text-sm text-cream/80">{s.label}</p>
+              <p className="mt-1 text-sm text-cream/95">{s.label}</p>
             </motion.div>
           )}
         </div>

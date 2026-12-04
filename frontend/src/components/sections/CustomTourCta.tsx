@@ -24,7 +24,7 @@ export function CustomTourCta() {
             {t('customTourCta.titleLine1')} <span className="italic text-[#a67c2e]">{t('customTourCta.titleHighlight')}</span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-forest/65 sm:text-base">
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-forest/75 sm:text-base">
             {t('customTourCta.subtitle')}
           </p>
 

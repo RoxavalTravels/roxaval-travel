@@ -99,30 +99,30 @@ export function SearchOverlay({ open, onClose }: Props) {
           className="w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl">
 
             <form onSubmit={(e) => { e.preventDefault(); goToResults(); }} className="flex items-center gap-3 border-b border-forest/10 px-5 py-4">
-              <SearchIcon className="h-5 w-5 shrink-0 text-forest/40" />
+              <SearchIcon className="h-5 w-5 shrink-0 text-forest/75" />
               <input
               ref={inputRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('search.placeholder')}
-              className="flex-1 text-sm text-forest outline-none placeholder:text-forest/40 sm:text-base" />
+              className="flex-1 text-sm text-forest outline-none placeholder:text-forest/75 sm:text-base" />
 
-              {loading && <Loader2Icon className="h-4 w-4 shrink-0 animate-spin text-forest/40" />}
-              <button type="button" onClick={onClose} aria-label="Close search" className="shrink-0 text-forest/40 hover:text-forest">
+              {loading && <Loader2Icon className="h-4 w-4 shrink-0 animate-spin text-forest/75" />}
+              <button type="button" onClick={onClose} aria-label="Close search" className="shrink-0 text-forest/75 hover:text-forest">
                 <XIcon className="h-5 w-5" />
               </button>
             </form>
 
             <div className="max-h-[60vh] overflow-y-auto p-2">
               {!query.trim() &&
-            <p className="p-6 text-center text-sm text-forest/40">{t('search.startTyping')}</p>
+            <p className="p-6 text-center text-sm text-forest/75">{t('search.startTyping')}</p>
             }
               {query.trim() && !loading && total === 0 &&
-            <p className="p-6 text-center text-sm text-forest/40">{t('search.noResultsForShort', { query })}</p>
+            <p className="p-6 text-center text-sm text-forest/75">{t('search.noResultsForShort', { query })}</p>
             }
               {groups.map((g) => g.items.length === 0 ? null :
             <div key={g.key} className="px-2 py-2">
-                  <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wide text-forest/40">{g.label}</p>
+                  <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wide text-forest/75">{g.label}</p>
                   {g.items.map((item) =>
               <button
                 key={`${g.key}-${item.id}`}

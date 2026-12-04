@@ -45,7 +45,7 @@ export function PageBanner({ eyebrow, title, subtitle, breadcrumbs }: PageBanner
           </span>
         }
         <LocalizedHeading className="font-display mt-4 text-4xl font-semibold sm:text-6xl">{title}</LocalizedHeading>
-        {subtitle && <p className="mt-4 text-cream/80">{subtitle}</p>}
+        {subtitle && <p className="mt-4 text-cream/95">{subtitle}</p>}
       </motion.div>
     </section>);
 

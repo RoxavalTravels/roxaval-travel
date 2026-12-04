@@ -39,7 +39,7 @@ export function PackageCard({ pkg, index = 0, compact = false }: PackageCardProp
             </span>
           }
           <h3 className={`font-display font-semibold text-forest ${compact ? 'text-sm' : 'mt-2.5 text-xl'}`}>{pkg.name}</h3>
-          <p className={`flex-1 flex items-center gap-1 text-forest/60 ${compact ? 'mt-1 text-[11px]' : 'mt-2 text-xs'}`}>
+          <p className={`flex-1 flex items-center gap-1 text-forest/75 ${compact ? 'mt-1 text-[11px]' : 'mt-2 text-xs'}`}>
             <ClockIcon className="h-3.5 w-3.5" /> {pkg.durationDays}D / {pkg.durationNights}N
           </p>
 

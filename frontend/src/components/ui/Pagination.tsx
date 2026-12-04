@@ -17,7 +17,7 @@ export function Pagination({ meta, shown, hasMore, loading, onLoadMore }: Pagina
 
   return (
     <div className="mt-12 flex flex-col items-center gap-4">
-      <p className="text-sm text-forest/60">
+      <p className="text-sm text-forest/75">
         {t('pagination.shownOfTotal', { shown, total: meta.total })}
       </p>
       {hasMore &&

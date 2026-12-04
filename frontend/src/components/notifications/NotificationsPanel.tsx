@@ -59,14 +59,14 @@ export function NotificationsPanel() {
           const Icon = meta.icon;
           const content = (
             <div className={`flex gap-3 rounded-2xl border p-5 shadow-soft transition-colors ${isRead(n) ? 'border-forest/10 bg-white' : 'border-emerald/30 bg-emerald/5'}`}>
-              <span className="relative mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cream text-forest/60">
+              <span className="relative mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cream text-forest/75">
                 <Icon className="h-4 w-4" />
                 {!isRead(n) && <span className={`absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-white ${meta.dot}`} />}
               </span>
               <div className="min-w-0 flex-1">
                 <p className="font-display text-sm font-semibold text-forest">{customerNotification(n).title}</p>
-                <p className="mt-1.5 text-sm text-forest/60">{customerNotification(n).message}</p>
-                <p className="mt-2 text-xs text-forest/40">{formatDateTime(n.createdAt, undefined, i18n.language)}</p>
+                <p className="mt-1.5 text-sm text-forest/75">{customerNotification(n).message}</p>
+                <p className="mt-2 text-xs text-forest/75">{formatDateTime(n.createdAt, undefined, i18n.language)}</p>
               </div>
             </div>);
 

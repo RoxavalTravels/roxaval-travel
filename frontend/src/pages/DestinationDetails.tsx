@@ -106,7 +106,7 @@ export function DestinationDetails() {
 
               {d.name}
             </LocalizedMotionHeading>
-            {d.region && <p className="mt-2 flex items-center gap-1.5 text-sm text-cream/80"><MapPinIcon className="h-4 w-4" /> {d.region}</p>}
+            {d.region && <p className="mt-2 flex items-center gap-1.5 text-sm text-cream/95"><MapPinIcon className="h-4 w-4" /> {d.region}</p>}
           </div>
         </div>
       </section>
@@ -205,7 +205,7 @@ export function DestinationDetails() {
                     {a.images[0] && <OptImg w={800} src={a.images[0]} alt={a.name} loading="lazy" className="h-40 w-full object-cover" />}
                     <div className="p-5">
                       <h3 className="font-display text-base font-semibold text-forest">{a.name}</h3>
-                      <p className="mt-1.5 text-sm text-forest/65 line-clamp-3">{a.description}</p>
+                      <p className="mt-1.5 text-sm text-forest/75 line-clamp-3">{a.description}</p>
                       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-forest/70">
                         {a.estimatedVisitDuration && <span>⏱ {a.estimatedVisitDuration}</span>}
                         {a.entryFee > 0 && <span>🎟 ${a.entryFee}</span>}
@@ -250,9 +250,9 @@ export function DestinationDetails() {
             <div className="flex items-center gap-2.5">
               <CloudSunIcon className="h-5 w-5 text-emerald" />
               <h2 className="font-display text-lg font-semibold text-forest">{t('detail.weather')}</h2>
-              <span className="rounded-full bg-forest/5 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-forest/40">{t('detail.sampleData')}</span>
+              <span className="rounded-full bg-forest/5 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-forest/75">{t('detail.sampleData')}</span>
             </div>
-            <p className="mt-2 text-sm text-forest/65">
+            <p className="mt-2 text-sm text-forest/75">
               {t('detail.climateBlurb', { name: d.name })}
               {d.bestTimeToVisit ? t('detail.bestConditions', { time: d.bestTimeToVisit }) : ''} {t('detail.checkForecast')}
             </p>
@@ -297,7 +297,7 @@ export function DestinationDetails() {
         {/* Sidebar CTA */}
         <aside>
           <div className="sticky top-28 rounded-3xl bg-forest p-7 text-white shadow-lift">
-            <p className="text-xs uppercase tracking-wide text-cream/60">{t('detail.readyToExplore')}</p>
+            <p className="text-xs uppercase tracking-wide text-cream/70">{t('detail.readyToExplore')}</p>
             <p className="font-display mt-1 text-2xl font-semibold">{d.name}</p>
             <Link
               to="/packages#custom-tour"

@@ -13,7 +13,7 @@ export function Notifications() {
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <BackButton className="mb-6" />
         <LocalizedHeading className="font-display text-3xl font-semibold text-forest sm:text-4xl">{t('notifications.title')}</LocalizedHeading>
-        <p className="mt-2 text-forest/60">{t('notifications.subtitle')}</p>
+        <p className="mt-2 text-forest/75">{t('notifications.subtitle')}</p>
         <div className="mt-8">
           <NotificationsPanel />
         </div>

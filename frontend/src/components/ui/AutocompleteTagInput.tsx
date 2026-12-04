@@ -91,8 +91,8 @@ export function AutocompleteTagInput({
         )}
           {customValues.map((v) =>
         <span key={v} className="flex items-center gap-1.5 rounded-full border border-dashed border-gold bg-gold/10 px-3 py-1.5 text-xs font-semibold text-forest">
-              {v} <span className="text-[10px] uppercase text-forest/40">{copy('custom')}</span>
-              <button type="button" onClick={() => removeCustom(v)} aria-label={copy('Remove {{name}}', { name: v })} className="text-forest/40 hover:text-forest">
+              {v} <span className="text-[10px] uppercase text-forest/75">{copy('custom')}</span>
+              <button type="button" onClick={() => removeCustom(v)} aria-label={copy('Remove {{name}}', { name: v })} className="text-forest/75 hover:text-forest">
                 <XIcon className="h-3 w-3" />
               </button>
             </span>

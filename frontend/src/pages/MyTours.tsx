@@ -159,8 +159,8 @@ function BookingDocuments({ bookingId }: { bookingId: string }) {
     finally(() => setLoading(false));
   }, [bookingId]);
 
-  if (loading) return <p className="text-sm text-forest/40">{copy("Loading documents…")}</p>;
-  if (docs.length === 0) return <p className="text-sm text-forest/40">{copy("No documents generated yet.")}</p>;
+  if (loading) return <p className="text-sm text-forest/75">{copy("Loading documents…")}</p>;
+  if (docs.length === 0) return <p className="text-sm text-forest/75">{copy("No documents generated yet.")}</p>;
 
   return (
     <div className="space-y-2">
@@ -314,8 +314,8 @@ function ReviewPanel({ booking, myReview, onSubmitted }: {booking: BookingItem;m
         <div className="mt-2 flex gap-0.5 text-gold">
           {Array.from({ length: 5 }).map((_, i) => <StarIcon key={i} className={`h-4 w-4 ${i < myReview.rating ? 'fill-gold' : 'fill-none text-forest/20'}`} />)}
         </div>
-        <p className="mt-2 text-sm text-forest/60">{myReview.text}</p>
-        <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-forest/40">
+        <p className="mt-2 text-sm text-forest/75">{myReview.text}</p>
+        <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-forest/75">
           {myReview.status === 'approved' ? copy("Published") : myReview.status === 'rejected' ? copy("Not approved") : copy("Pending approval")}
         </p>
       </div>);
@@ -386,7 +386,7 @@ function BookingsTab({ initialSelectedId }: {initialSelectedId?: string;}) {
 
   const selected = items.find((b) => b._id === selectedId) || null;
 
-  if (loading) return <div className="grid h-64 place-items-center"><Loader2Icon className="h-6 w-6 animate-spin text-forest/40" /></div>;
+  if (loading) return <div className="grid h-64 place-items-center"><Loader2Icon className="h-6 w-6 animate-spin text-forest/75" /></div>;
   if (error) return <p className="text-sm text-red-600">{error}</p>;
   if (items.length === 0) return <p className="rounded-2xl bg-white p-10 text-center text-sm text-forest/70 shadow-soft">{copy("You have no bookings yet - book a package to see it here.")}</p>;
 
@@ -400,7 +400,7 @@ function BookingsTab({ initialSelectedId }: {initialSelectedId?: string;}) {
           className={`block w-full rounded-2xl border p-4 text-left transition-colors ${selectedId === b._id ? 'border-emerald bg-emerald/5' : 'border-forest/10 bg-white hover:border-emerald/40'}`}>
 
             <div className="flex items-center justify-between">
-              <p className="font-mono text-xs font-semibold text-forest/60">{b.bookingReference}</p>
+              <p className="font-mono text-xs font-semibold text-forest/75">{b.bookingReference}</p>
               <StatusBadge status={b.status} />
             </div>
             <p className="mt-1.5 text-sm font-semibold text-forest">{b.tourPackage?.name || b.itinerary?.title || copy("Customized Tour")}</p>
@@ -420,13 +420,13 @@ function BookingsTab({ initialSelectedId }: {initialSelectedId?: string;}) {
               <p className="flex items-center gap-1.5 text-forest/70"><CalendarIcon className="h-4 w-4" /> {formatDate(selected.travelDate)}</p>
               <p className="flex items-center gap-1.5 text-forest/70"><UsersIcon className="h-4 w-4" /> {selected.travelers.adults} {copy("Adults,")} {selected.travelers.children} {copy("Children")}</p>
             </div>
-            {selected.specialRequests && <p className="mt-3 text-sm text-forest/60">{selected.specialRequests}</p>}
+            {selected.specialRequests && <p className="mt-3 text-sm text-forest/75">{selected.specialRequests}</p>}
 
             <div className="mt-5 space-y-1.5 border-t border-forest/10 pt-4 text-sm">
-              <div className="flex justify-between"><span className="text-forest/60">{copy("Total")}</span><span className="font-semibold text-forest">{formatMoney(selected.pricing.totalAmount, selected.pricing.currency)}</span></div>
-              <div className="flex justify-between"><span className="text-forest/60">{copy("Advance")} {selected.pricing.advancePercentage != null ? `(${selected.pricing.advancePercentage}%)` : ''}</span><span className="text-forest">{formatMoney(selected.pricing.advanceAmount, selected.pricing.currency)}</span></div>
-              <div className="flex justify-between border-t border-forest/10 pt-1.5"><span className="text-forest/60">{copy("Paid so far")}</span><span className="font-semibold text-emerald">{formatMoney((selected.pricing.amountPaid || 0), selected.pricing.currency)}</span></div>
-              <div className="flex justify-between"><span className="text-forest/60">{copy("Remaining")}</span><span className="font-semibold text-forest">{formatMoney(Math.max(Math.round((selected.pricing.totalAmount - (selected.pricing.amountPaid || 0)) * 100) / 100, 0), selected.pricing.currency)}</span></div>
+              <div className="flex justify-between"><span className="text-forest/75">{copy("Total")}</span><span className="font-semibold text-forest">{formatMoney(selected.pricing.totalAmount, selected.pricing.currency)}</span></div>
+              <div className="flex justify-between"><span className="text-forest/75">{copy("Advance")} {selected.pricing.advancePercentage != null ? `(${selected.pricing.advancePercentage}%)` : ''}</span><span className="text-forest">{formatMoney(selected.pricing.advanceAmount, selected.pricing.currency)}</span></div>
+              <div className="flex justify-between border-t border-forest/10 pt-1.5"><span className="text-forest/75">{copy("Paid so far")}</span><span className="font-semibold text-emerald">{formatMoney((selected.pricing.amountPaid || 0), selected.pricing.currency)}</span></div>
+              <div className="flex justify-between"><span className="text-forest/75">{copy("Remaining")}</span><span className="font-semibold text-forest">{formatMoney(Math.max(Math.round((selected.pricing.totalAmount - (selected.pricing.amountPaid || 0)) * 100) / 100, 0), selected.pricing.currency)}</span></div>
             </div>
           </div>
 
@@ -446,7 +446,7 @@ function BookingsTab({ initialSelectedId }: {initialSelectedId?: string;}) {
                 {selected.statusHistory.map((h, i) =>
               <div key={i} className="flex items-center justify-between border-b border-forest/5 pb-2 last:border-0">
                     <StatusBadge status={h.status} />
-                    <span className="text-xs text-forest/40">{formatDate(h.at)}</span>
+                    <span className="text-xs text-forest/75">{formatDate(h.at)}</span>
                   </div>
               )}
               </div>
@@ -537,7 +537,7 @@ function RequestsTab({ initialSelectedId, onBookingCreated }: {initialSelectedId
     }
   };
 
-  if (loading) return <div className="grid h-64 place-items-center"><Loader2Icon className="h-6 w-6 animate-spin text-forest/40" /></div>;
+  if (loading) return <div className="grid h-64 place-items-center"><Loader2Icon className="h-6 w-6 animate-spin text-forest/75" /></div>;
   if (error) return <p className="text-sm text-red-600">{error}</p>;
   if (items.length === 0) return <p className="rounded-2xl bg-white p-10 text-center text-sm text-forest/70 shadow-soft">{copy("You haven't submitted a custom tour request yet.")}</p>;
 
@@ -563,7 +563,7 @@ function RequestsTab({ initialSelectedId, onBookingCreated }: {initialSelectedId
           className={`block w-full rounded-2xl border p-4 text-left transition-colors ${selectedId === r._id ? 'border-emerald bg-emerald/5' : 'border-forest/10 bg-white hover:border-emerald/40'}`}>
 
             <div className="flex items-center justify-between">
-              <p className="font-mono text-xs font-semibold text-forest/60">{r.referenceNumber}</p>
+              <p className="font-mono text-xs font-semibold text-forest/75">{r.referenceNumber}</p>
               <StatusBadge status={r.status} />
             </div>
             <p className="mt-1.5 text-xs text-forest/70">{formatDate(r.travelDates.startDate)} - {r.travelers.adults + r.travelers.children} {copy("travelers")}</p>
@@ -588,7 +588,7 @@ function RequestsTab({ initialSelectedId, onBookingCreated }: {initialSelectedId
               <p className="text-forest/70">{copy("Hotel:")} {copy(selected.hotelCategory)}</p>
               <p className="text-forest/70">{copy("Style:")} {copy(selected.travelStyle)}</p>
             </div>
-            {selected.specialRequests && <p className="mt-3 text-sm text-forest/60">{selected.specialRequests}</p>}
+            {selected.specialRequests && <p className="mt-3 text-sm text-forest/75">{selected.specialRequests}</p>}
           </div>
 
           {(() => {
@@ -608,7 +608,7 @@ function RequestsTab({ initialSelectedId, onBookingCreated }: {initialSelectedId
                 <p className="font-display text-sm font-semibold text-forest">{itin.title}</p>
                 <StatusBadge status={itin.status} />
               </div>
-              {itin.summary && <p className="mt-2 text-sm text-forest/60">{itin.summary}</p>}
+              {itin.summary && <p className="mt-2 text-sm text-forest/75">{itin.summary}</p>}
 
               <Link to={`/my-tours/requests/${selected._id}/quotation`} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02]">
                 <ExternalLinkIcon className="h-3.5 w-3.5" /> {copy("View Full Quotation")} </Link>
@@ -619,16 +619,16 @@ function RequestsTab({ initialSelectedId, onBookingCreated }: {initialSelectedId
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald text-xs font-bold text-white">{d.dayNumber}</div>
                     <div>
                       <p className="text-sm font-semibold text-forest">{d.title}</p>
-                      {d.schedule && <p className="mt-1 text-xs leading-relaxed text-forest/60">{d.schedule}</p>}
+                      {d.schedule && <p className="mt-1 text-xs leading-relaxed text-forest/75">{d.schedule}</p>}
                       {d.hotel &&
-                  <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-medium text-forest/60">
+                  <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-medium text-forest/75">
                           <BedDoubleIcon className="h-3.5 w-3.5 text-forest/35" /> {d.hotel.name}{d.roomType ? ` (${d.roomType})` : ''}
                         </p>
                   }
                       {d.activityPricing && d.activityPricing.filter((a) => a.selected !== false && a.activity).length > 0 &&
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                           {d.activityPricing.filter((a) => a.selected !== false && a.activity).map((a, i) =>
-                    <span key={i} className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-medium text-forest/60">
+                    <span key={i} className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-medium text-forest/75">
                               <TargetIcon className="h-3.5 w-3.5 text-forest/35" /> {a.activity?.name}
                             </span>
                     )}
@@ -641,7 +641,7 @@ function RequestsTab({ initialSelectedId, onBookingCreated }: {initialSelectedId
                         </p>
                   }
                       {((d.customDestinations && d.customDestinations.length > 0) || (d.customActivities && d.customActivities.length > 0)) &&
-                  <p className="mt-1 text-xs italic text-forest/40">{[...(d.customDestinations || []), ...(d.customActivities || [])].join(', ')}</p>
+                  <p className="mt-1 text-xs italic text-forest/75">{[...(d.customDestinations || []), ...(d.customActivities || [])].join(', ')}</p>
                   }
                     </div>
                   </div>
@@ -655,7 +655,7 @@ function RequestsTab({ initialSelectedId, onBookingCreated }: {initialSelectedId
           }
 
               {itin.pricing.showPrice !== false && <div className="mt-4 flex items-center justify-between border-t border-forest/10 pt-4">
-                <span className="text-sm text-forest/60">{copy("Total Price")}</span>
+                <span className="text-sm text-forest/75">{copy("Total Price")}</span>
                 <span className="font-display text-xl font-semibold text-forest">{formatMoney(itin.pricing.totalPrice, itin.pricing.currency)}{itin.pricing.pricePerPerson ? copy(" / person") : ''}</span>
               </div>}
 
@@ -705,13 +705,13 @@ function RequestsTab({ initialSelectedId, onBookingCreated }: {initialSelectedId
                   </button>
                   {showComparison &&
             <div className="mt-3 rounded-xl bg-cream/50 p-4">
-                      {selected.aiGeneratedItinerary.summary && <p className="text-xs text-forest/60">{selected.aiGeneratedItinerary.summary}</p>}
+                      {selected.aiGeneratedItinerary.summary && <p className="text-xs text-forest/75">{selected.aiGeneratedItinerary.summary}</p>}
                       <div className="mt-3 space-y-2.5">
                         {selected.aiGeneratedItinerary.days.map((d) =>
                   <div key={d.dayNumber} className="rounded-lg bg-white p-3">
                             <p className="text-xs font-semibold text-forest">{copy("Day")} {d.dayNumber}: {d.title}</p>
-                            <p className="mt-1 text-xs text-forest/60">{d.schedule}</p>
-                            {d.hotel && <p className="mt-1 text-xs text-forest/45">{d.hotel.name}</p>}
+                            <p className="mt-1 text-xs text-forest/75">{d.schedule}</p>
+                            {d.hotel && <p className="mt-1 text-xs text-forest/75">{d.hotel.name}</p>}
                           </div>
                   )}
                       </div>
@@ -737,7 +737,7 @@ function RequestsTab({ initialSelectedId, onBookingCreated }: {initialSelectedId
                       {selected.aiGeneratedItinerary.days.map((d) =>
               <div key={d.dayNumber} className="rounded-lg bg-cream/50 p-3">
                           <p className="text-xs font-semibold text-forest">{copy("Day")} {d.dayNumber}: {d.title}</p>
-                          <p className="mt-1 text-xs text-forest/60">{d.schedule}</p>
+                          <p className="mt-1 text-xs text-forest/75">{d.schedule}</p>
                         </div>
               )}
                     </div>
@@ -790,17 +790,17 @@ export function MyTours() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <BackButton className="mb-6" />
         <LocalizedHeading className="font-display text-3xl font-semibold text-forest sm:text-4xl">{t('myTours.title')}</LocalizedHeading>
-        <p className="mt-2 text-forest/60">{t('myTours.subtitle')}</p>
+        <p className="mt-2 text-forest/75">{t('myTours.subtitle')}</p>
 
         <div className="mt-8"><CustomerDashboardSummary /></div>
         <CountdownWidget />
         <RecentActivityFeed />
 
         <div className="mt-8 inline-flex max-w-full rounded-full bg-white p-1 shadow-soft">
-          <button onClick={() => setTab('bookings')} className={`min-w-0 rounded-full px-4 sm:px-6 py-2.5 text-sm font-semibold transition-colors ${tab === 'bookings' ? 'bg-forest text-white' : 'text-forest/60 hover:text-forest'}`}>
+          <button onClick={() => setTab('bookings')} className={`min-w-0 rounded-full px-4 sm:px-6 py-2.5 text-sm font-semibold transition-colors ${tab === 'bookings' ? 'bg-forest text-white' : 'text-forest/75 hover:text-forest'}`}>
             <span className="flex items-center gap-2"><MapPinIcon className="h-4 w-4" /> {t('myTours.bookings')}</span>
           </button>
-          <button onClick={() => setTab('requests')} className={`min-w-0 flex items-center gap-2 rounded-full px-4 sm:px-6 py-2.5 text-sm font-semibold transition-colors ${tab === 'requests' ? 'bg-forest text-white' : 'text-forest/60 hover:text-forest'}`}>
+          <button onClick={() => setTab('requests')} className={`min-w-0 flex items-center gap-2 rounded-full px-4 sm:px-6 py-2.5 text-sm font-semibold transition-colors ${tab === 'requests' ? 'bg-forest text-white' : 'text-forest/75 hover:text-forest'}`}>
             <span className="flex items-center gap-2"><PackageIcon className="h-4 w-4" /> {t('myTours.customRequests')}</span>
             {requestsUnread > 0 &&
             <span className={`grid h-5 min-w-[1.25rem] place-items-center rounded-full px-1 text-[10px] font-bold ${tab === 'requests' ? 'bg-gold text-forest' : 'bg-gold/90 text-forest'}`}>

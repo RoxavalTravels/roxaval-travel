@@ -57,7 +57,7 @@ export function CredentialDocuments() {
                   <BadgeCheckIcon className="h-4 w-4" />{t('docVerified')}
                 </span>
                 <h3 className="mt-3 font-display text-base font-semibold text-forest sm:text-lg">{t(`doc${d.key}Title`)}</h3>
-                <p className="mt-1 text-xs text-forest/60 sm:text-sm">{t(`doc${d.key}Meta`)}</p>
+                <p className="mt-1 text-xs text-forest/75 sm:text-sm">{t(`doc${d.key}Meta`)}</p>
               </figcaption>
             </motion.figure>
           )}

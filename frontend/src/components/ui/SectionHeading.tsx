@@ -44,7 +44,7 @@ export function SectionHeading({ eyebrow, title, subtitle, align = 'center', lig
     </h2>;
 
   const subtitleEl = subtitle &&
-  <p className={`mt-4 text-base sm:text-lg leading-relaxed ${light ? 'text-cream/80' : 'text-forest/70'}`}>
+  <p className={`mt-4 text-base sm:text-lg leading-relaxed ${light ? 'text-cream/95' : 'text-forest/70'}`}>
       {subtitle}
     </p>;
 

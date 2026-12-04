@@ -57,7 +57,7 @@ export function MessagingPanel({ requestId }: MessagingPanelProps) {
         <div className="grid h-24 place-items-center"><Loader2Icon className="h-5 w-5 animate-spin text-forest/30" /></div>
         }
         {!loading && messages.length === 0 &&
-        <p className="py-6 text-center text-sm text-forest/40">{t('messaging.noMessages')}</p>
+        <p className="py-6 text-center text-sm text-forest/75">{t('messaging.noMessages')}</p>
         }
         {messages.map((m) => {
           const isMine = m.senderRole === viewerRole;

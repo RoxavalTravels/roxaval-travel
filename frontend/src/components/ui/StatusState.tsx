@@ -24,7 +24,7 @@ function Frame({ icon: Icon, title, message, action, spin }: StatusStateProps & 
         </span>
       }
       <p className="font-display text-xl font-semibold text-forest">{title}</p>
-      {message && <p className="text-sm leading-relaxed text-forest/60">{message}</p>}
+      {message && <p className="text-sm leading-relaxed text-forest/75">{message}</p>}
       {action}
     </motion.div>);
 

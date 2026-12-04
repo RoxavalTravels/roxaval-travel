@@ -124,7 +124,7 @@ export function Reviews() {
                   }
                   <div>
                     <p className="font-semibold text-forest">{name}</p>
-                    {r.country && <p className="text-sm text-forest/60">{r.country}</p>}
+                    {r.country && <p className="text-sm text-forest/75">{r.country}</p>}
                     <ReviewSource source={r.source} className="mt-1.5" />
                   </div>
                 </div>

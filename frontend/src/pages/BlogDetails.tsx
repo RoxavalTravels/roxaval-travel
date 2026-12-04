@@ -397,7 +397,7 @@ export function BlogDetails() {
 
         {post.tags?.length > 0 &&
         <div className="flex flex-wrap gap-2 border-t border-forest/10 pt-6">
-            {post.tags.map((t) => <span key={t} className="rounded-full bg-cream px-3 py-1.5 text-xs font-medium text-forest/60">#{t}</span>)}
+            {post.tags.map((t) => <span key={t} className="rounded-full bg-cream px-3 py-1.5 text-xs font-medium text-forest/75">#{t}</span>)}
           </div>
         }
         <div className="border-t border-forest/10 pt-10">

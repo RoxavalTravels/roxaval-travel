@@ -79,7 +79,7 @@ export function Profile() {
 
       <section className="mx-auto max-w-2xl px-4 py-16 sm:px-6 lg:px-8">
         {!loading && !profile ? <p role="alert">{error}</p> : loading || !profile ?
-        <div className="grid h-40 place-items-center"><Loader2Icon className="h-6 w-6 animate-spin text-forest/40" /></div> :
+        <div className="grid h-40 place-items-center"><Loader2Icon className="h-6 w-6 animate-spin text-forest/75" /></div> :
 
         <form onSubmit={handleSubmit} className="space-y-5 rounded-3xl bg-white p-6 shadow-soft sm:p-10">
             <div className="grid gap-5 sm:grid-cols-2">

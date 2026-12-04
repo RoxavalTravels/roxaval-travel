@@ -221,8 +221,8 @@ export function ActivityDetails() {
         {/* Sidebar CTA */}
         <aside>
           <div className="sticky top-28 rounded-3xl bg-forest p-7 text-white shadow-lift">
-            <p className="text-xs uppercase tracking-wide text-cream/60">{t('detail.startingFrom')}</p>
-            <p className="font-display text-3xl font-semibold">${activity.priceFrom}<span className="text-sm font-normal text-cream/60">{t('detail.perPerson')}</span></p>
+            <p className="text-xs uppercase tracking-wide text-cream/70">{t('detail.startingFrom')}</p>
+            <p className="font-display text-3xl font-semibold">${activity.priceFrom}<span className="text-sm font-normal text-cream/70">{t('detail.perPerson')}</span></p>
             <a
               href="mailto:info@roxavaltravels.com?subject=Plan%20My%20Tour"
               className="mt-6 flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-sm font-semibold text-forest transition-transform hover:scale-[1.03] active:scale-95">
