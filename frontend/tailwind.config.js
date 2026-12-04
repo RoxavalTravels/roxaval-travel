@@ -11,6 +11,7 @@ export default {content: [
         emerald: {
           DEFAULT: '#1a7a5e',
           light: '#2a9d78',
+          dark: '#146650',
         },
         gold: {
           DEFAULT: '#c8a24c',

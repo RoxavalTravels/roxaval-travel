@@ -19,7 +19,7 @@ function Frame({ icon: Icon, title, message, action, spin }: StatusStateProps & 
       className="mx-auto flex max-w-md flex-col items-center gap-3 py-20 text-center">
 
       {Icon &&
-      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-forest/5 text-forest/50">
+      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-forest/5 text-forest/70">
           <Icon className={`h-6 w-6 ${spin ? 'animate-spin' : ''}`} />
         </span>
       }

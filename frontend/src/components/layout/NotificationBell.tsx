@@ -95,7 +95,7 @@ export function NotificationBell() {
           className="absolute right-0 mt-2 w-80 rounded-2xl bg-white shadow-lift p-2 overflow-hidden">
 
             <div className="flex items-center justify-between px-3 py-1.5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-forest/50">{t('notifications.title')}</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-forest/70">{t('notifications.title')}</p>
               {unreadCount > 0 &&
             <button onClick={markAllRead} className="text-xs font-semibold text-emerald hover:underline">{t('notifications.markAllRead')}</button>
             }

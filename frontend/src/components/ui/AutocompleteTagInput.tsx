@@ -82,7 +82,7 @@ export function AutocompleteTagInput({
       {(selectedLabels.length > 0 || customValues.length > 0) &&
       <div className="mb-3 flex flex-wrap gap-2">
           {selectedLabels.map((o) =>
-        <span key={o.id} className="flex items-center gap-1.5 rounded-full bg-emerald/10 px-3 py-1.5 text-xs font-semibold text-emerald">
+        <span key={o.id} className="flex items-center gap-1.5 rounded-full bg-emerald/10 px-3 py-1.5 text-xs font-semibold text-emerald-dark">
               {o.label}
               <button type="button" onClick={() => removeSelected(o.id)} aria-label={copy('Remove {{name}}', { name: o.label })} className="text-emerald/60 hover:text-emerald">
                 <XIcon className="h-3 w-3" />

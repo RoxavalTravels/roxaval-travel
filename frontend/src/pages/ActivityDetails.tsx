@@ -101,22 +101,22 @@ export function ActivityDetails() {
           <div className="grid grid-cols-2 gap-4 rounded-3xl bg-white p-6 shadow-soft sm:grid-cols-4">
             <div className="flex flex-col items-center gap-1.5 text-center">
               <ClockIcon className="h-5 w-5 text-emerald" />
-              <p className="text-xs text-forest/50">{t('detail.duration')}</p>
+              <p className="text-xs text-forest/70">{t('detail.duration')}</p>
               <p className="text-sm font-semibold text-forest">{activity.durationHours}h</p>
             </div>
             <div className="flex flex-col items-center gap-1.5 text-center">
               <GaugeIcon className="h-5 w-5 text-emerald" />
-              <p className="text-xs text-forest/50">{t('detail.difficulty')}</p>
+              <p className="text-xs text-forest/70">{t('detail.difficulty')}</p>
               <p className="text-sm font-semibold text-forest">{copy(activity.difficultyLevel)}</p>
             </div>
             <div className="flex flex-col items-center gap-1.5 text-center">
               <CalendarIcon className="h-5 w-5 text-emerald" />
-              <p className="text-xs text-forest/50">{t('detail.bestSeason')}</p>
+              <p className="text-xs text-forest/70">{t('detail.bestSeason')}</p>
               <p className="text-sm font-semibold text-forest">{activity.bestSeason || t('detail.yearRound')}</p>
             </div>
             <div className="flex flex-col items-center gap-1.5 text-center">
               <MapPinIcon className="h-5 w-5 text-emerald" />
-              <p className="text-xs text-forest/50">{t('detail.location')}</p>
+              <p className="text-xs text-forest/70">{t('detail.location')}</p>
               <p className="text-sm font-semibold text-forest">{activity.location}</p>
             </div>
           </div>

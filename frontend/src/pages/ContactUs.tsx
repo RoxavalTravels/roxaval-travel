@@ -107,7 +107,7 @@ export function ContactUs() {
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6 }} className="rounded-3xl bg-white p-6 shadow-soft sm:p-10">
           {submitted ?
           <div className="flex flex-col items-center py-10 text-center">
-              <div className="grid h-16 w-16 place-items-center rounded-full bg-emerald/10 text-emerald">
+              <div className="grid h-16 w-16 place-items-center rounded-full bg-emerald/10 text-emerald-dark">
                 <CheckIcon className="h-8 w-8" />
               </div>
               <h2 className="font-display mt-5 text-2xl font-semibold text-forest">{t('messageSentTitle')}</h2>
@@ -201,7 +201,7 @@ export function ContactUs() {
           <div key={f.q} className="overflow-hidden rounded-2xl bg-white shadow-soft">
               <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left">
                 <span className="font-semibold text-forest">{f.q}</span>
-                <ChevronDownIcon className={`h-4 w-4 shrink-0 text-forest/50 transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
+                <ChevronDownIcon className={`h-4 w-4 shrink-0 text-forest/70 transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
               </button>
               {openFaq === i && <p className="px-6 pb-4 text-sm leading-relaxed text-forest/65">{f.a}</p>}
             </div>

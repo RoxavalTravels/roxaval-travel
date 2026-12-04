@@ -102,7 +102,7 @@ export function BookingModal({ open, onClose, source, onSuccess }: BookingModalP
     return (
       <Modal open={open} onClose={handleClose} title={t('modal.bookingConfirmedTitle')} maxWidth="max-w-lg">
         <div className="space-y-5 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald/10 text-emerald">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald/10 text-emerald-dark">
             <CheckCircle2Icon className="h-7 w-7" />
           </div>
           <p className="text-sm text-forest/70">{t('modal.bookingConfirmedBody', { reference: createdBooking.bookingReference })}</p>
@@ -142,7 +142,7 @@ export function BookingModal({ open, onClose, source, onSuccess }: BookingModalP
           </div>
         </div>
         {source.type === 'itinerary' &&
-        <p className="text-xs text-forest/50">{copy("Travelers match your accepted quotation and can't be changed here - contact us if this needs to change.")}</p>
+        <p className="text-xs text-forest/70">{copy("Travelers match your accepted quotation and can't be changed here - contact us if this needs to change.")}</p>
         }
         <div>
           <label className="mb-1.5 block text-sm font-medium text-forest">{t('modal.specialRequests')}</label>
@@ -150,7 +150,7 @@ export function BookingModal({ open, onClose, source, onSuccess }: BookingModalP
         </div>
 
         <div className="rounded-xl bg-forest/5 px-4 py-3 text-sm">
-          <div className="space-y-1 text-xs text-forest/50">
+          <div className="space-y-1 text-xs text-forest/70">
             {source.type === 'package' &&
             <>
                 {source.pricePerPerson === false ?

@@ -120,7 +120,7 @@ export function Reviews() {
                   {r.images?.[0] ?
                   <img src={r.images[0]} alt={name} className="h-14 w-14 rounded-full object-cover ring-2 ring-gold/40" /> :
 
-                  <span className="grid h-14 w-14 place-items-center rounded-full bg-emerald/10 text-lg font-bold text-emerald ring-2 ring-gold/40">{name.charAt(0).toUpperCase()}</span>
+                  <span className="grid h-14 w-14 place-items-center rounded-full bg-emerald/10 text-lg font-bold text-emerald-dark ring-2 ring-gold/40">{name.charAt(0).toUpperCase()}</span>
                   }
                   <div>
                     <p className="font-semibold text-forest">{name}</p>

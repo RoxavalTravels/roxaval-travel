@@ -54,7 +54,7 @@ export function ActivityCard({ activity, index = 0 }: ActivityCardProps) {
 
         <div className="mt-5 flex items-end justify-between border-t border-forest/10 pt-4">
           <div>
-            <p className="text-[11px] uppercase tracking-wide text-forest/50">{t('detail.from')}</p>
+            <p className="text-[11px] uppercase tracking-wide text-forest/70">{t('detail.from')}</p>
             <p className="font-display text-2xl font-semibold text-forest">${activity.priceFrom}</p>
           </div>
           <Link

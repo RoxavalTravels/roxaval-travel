@@ -45,7 +45,7 @@ export function DestinationCapsule({ destination, index = 0 }: DestinationCapsul
 
         <div className="mt-4 text-center">
           <h3 className="font-display text-lg font-semibold text-forest transition-colors group-hover:text-emerald">{destination.name}</h3>
-          {destination.region && <p className="mt-0.5 text-xs text-forest/50">{destination.region}</p>}
+          {destination.region && <p className="mt-0.5 text-xs text-forest/70">{destination.region}</p>}
         </div>
       </Link>
     </motion.div>);

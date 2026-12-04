@@ -388,7 +388,7 @@ function BookingsTab({ initialSelectedId }: {initialSelectedId?: string;}) {
 
   if (loading) return <div className="grid h-64 place-items-center"><Loader2Icon className="h-6 w-6 animate-spin text-forest/40" /></div>;
   if (error) return <p className="text-sm text-red-600">{error}</p>;
-  if (items.length === 0) return <p className="rounded-2xl bg-white p-10 text-center text-sm text-forest/50 shadow-soft">{copy("You have no bookings yet - book a package to see it here.")}</p>;
+  if (items.length === 0) return <p className="rounded-2xl bg-white p-10 text-center text-sm text-forest/70 shadow-soft">{copy("You have no bookings yet - book a package to see it here.")}</p>;
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
@@ -404,7 +404,7 @@ function BookingsTab({ initialSelectedId }: {initialSelectedId?: string;}) {
               <StatusBadge status={b.status} />
             </div>
             <p className="mt-1.5 text-sm font-semibold text-forest">{b.tourPackage?.name || b.itinerary?.title || copy("Customized Tour")}</p>
-            <p className="mt-1 text-xs text-forest/50">{formatDate(b.travelDate)}</p>
+            <p className="mt-1 text-xs text-forest/70">{formatDate(b.travelDate)}</p>
           </button>
         )}
       </div>
@@ -439,7 +439,7 @@ function BookingsTab({ initialSelectedId }: {initialSelectedId?: string;}) {
               className="mt-4"
               {...resolveFullStage({ requestStatus: 'Booking Confirmed', bookingStatus: selected.status })} />
 
-            <button onClick={() => setShowRawHistory((v) => !v)} className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-forest/50 hover:text-forest">
+            <button onClick={() => setShowRawHistory((v) => !v)} className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-forest/70 hover:text-forest">
               <ChevronDownIcon className={`h-3.5 w-3.5 transition-transform ${showRawHistory ? 'rotate-180' : ''}`} /> {copy(showRawHistory ? 'Hide full status log' : 'Show full status log')} </button>
             {showRawHistory &&
             <div className="mt-3 space-y-2.5">
@@ -539,7 +539,7 @@ function RequestsTab({ initialSelectedId, onBookingCreated }: {initialSelectedId
 
   if (loading) return <div className="grid h-64 place-items-center"><Loader2Icon className="h-6 w-6 animate-spin text-forest/40" /></div>;
   if (error) return <p className="text-sm text-red-600">{error}</p>;
-  if (items.length === 0) return <p className="rounded-2xl bg-white p-10 text-center text-sm text-forest/50 shadow-soft">{copy("You haven't submitted a custom tour request yet.")}</p>;
+  if (items.length === 0) return <p className="rounded-2xl bg-white p-10 text-center text-sm text-forest/70 shadow-soft">{copy("You haven't submitted a custom tour request yet.")}</p>;
 
   const itin = selected?.itinerary;
   const bookingSource: BookingSource | null = itin ? {
@@ -566,7 +566,7 @@ function RequestsTab({ initialSelectedId, onBookingCreated }: {initialSelectedId
               <p className="font-mono text-xs font-semibold text-forest/60">{r.referenceNumber}</p>
               <StatusBadge status={r.status} />
             </div>
-            <p className="mt-1.5 text-xs text-forest/50">{formatDate(r.travelDates.startDate)} - {r.travelers.adults + r.travelers.children} {copy("travelers")}</p>
+            <p className="mt-1.5 text-xs text-forest/70">{formatDate(r.travelDates.startDate)} - {r.travelers.adults + r.travelers.children} {copy("travelers")}</p>
           </button>
         )}
       </div>
@@ -635,7 +635,7 @@ function RequestsTab({ initialSelectedId, onBookingCreated }: {initialSelectedId
                         </div>
                   }
                       {(d.arrivalTime || d.departureTime) &&
-                  <p className="mt-1.5 text-xs text-forest/50">
+                  <p className="mt-1.5 text-xs text-forest/70">
                           {d.arrivalTime && <span>{copy("Arrive")} {d.arrivalTime}</span>}
                           {d.departureTime && <span>{d.arrivalTime ? ' · ' : ''}{copy("Depart")} {d.departureTime}</span>}
                         </p>
@@ -716,7 +716,7 @@ function RequestsTab({ initialSelectedId, onBookingCreated }: {initialSelectedId
                   )}
                       </div>
                       {selected.aiGeneratedItinerary.estimatedTotal &&
-              <p className="mt-3 text-xs text-forest/50">{copy("AI-estimated total:")} {selected.aiGeneratedItinerary.currency} {selected.aiGeneratedItinerary.estimatedTotal.toLocaleString()}</p>
+              <p className="mt-3 text-xs text-forest/70">{copy("AI-estimated total:")} {selected.aiGeneratedItinerary.currency} {selected.aiGeneratedItinerary.estimatedTotal.toLocaleString()}</p>
               }
                     </div>
             }
@@ -725,7 +725,7 @@ function RequestsTab({ initialSelectedId, onBookingCreated }: {initialSelectedId
             </div> :
 
         <div className="rounded-2xl bg-white p-6 text-center shadow-soft">
-              <p className="text-sm text-forest/50">{copy("Our travel experts are preparing your personalized itinerary. You'll be notified as soon as it's ready.")}</p>
+              <p className="text-sm text-forest/70">{copy("Our travel experts are preparing your personalized itinerary. You'll be notified as soon as it's ready.")}</p>
 
               {selected.aiGeneratedItinerary &&
           <div className="mt-5 border-t border-forest/10 pt-4 text-left">

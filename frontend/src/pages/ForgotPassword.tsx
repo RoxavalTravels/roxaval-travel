@@ -40,7 +40,7 @@ export function ForgotPassword() {
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 w-full max-w-md rounded-3xl bg-white p-8 shadow-lift sm:p-10">
 
-        <Link to="/auth" className="inline-flex items-center gap-1.5 text-xs font-medium text-forest/50 hover:text-forest">
+        <Link to="/auth" className="inline-flex items-center gap-1.5 text-xs font-medium text-forest/70 hover:text-forest">
           <ArrowLeftIcon className="h-3.5 w-3.5" /> {t('forgot.backToSignIn')}
         </Link>
 

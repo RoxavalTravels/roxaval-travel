@@ -277,12 +277,12 @@ export function TourPackageDetails() {
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 {pkg.hotels.map((h) =>
               <div key={h._id} className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-soft">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald/10 text-emerald">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald/10 text-emerald-dark">
                       <BedDoubleIcon className="h-5 w-5" />
                     </span>
                     <div>
                       <p className="text-sm font-semibold text-forest">{h.name}</p>
-                      <p className="text-xs text-forest/50">{h.category}{h.starRating ? ` • ${h.starRating}★` : ''}</p>
+                      <p className="text-xs text-forest/70">{h.category}{h.starRating ? ` • ${h.starRating}★` : ''}</p>
                     </div>
                   </div>
               )}
@@ -334,8 +334,8 @@ export function TourPackageDetails() {
                     </div>
                     {r.title && <p className="mt-2 font-semibold text-forest">{r.title}</p>}
                     <p className="mt-1.5 text-sm leading-relaxed text-forest/70">{copy(r.text)}</p>
-                    {r.createdAt && <time dateTime={r.createdAt} className="mt-2 block text-xs text-forest/50">{new Date(r.createdAt).toLocaleDateString(i18n.resolvedLanguage || 'en', { year: 'numeric', month: 'long', day: 'numeric' })}</time>}
-                    <p className="mt-2 text-xs text-forest/50">{r.customer?.user?.fullName || r.reviewerName || t('detail.verifiedTraveler')}{r.country ? ` • ${r.country}` : ''}</p>
+                    {r.createdAt && <time dateTime={r.createdAt} className="mt-2 block text-xs text-forest/70">{new Date(r.createdAt).toLocaleDateString(i18n.resolvedLanguage || 'en', { year: 'numeric', month: 'long', day: 'numeric' })}</time>}
+                    <p className="mt-2 text-xs text-forest/70">{r.customer?.user?.fullName || r.reviewerName || t('detail.verifiedTraveler')}{r.country ? ` • ${r.country}` : ''}</p>
                   </div>
               )}
               </div>

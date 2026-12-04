@@ -56,7 +56,7 @@ export function Blog() {
                 <span className="absolute top-3 left-3 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-emerald">{b.category}</span>
               </Link>
               <div className="flex flex-1 flex-col p-4">
-                <div className="flex items-center gap-1.5 text-[11px] text-forest/50">
+                <div className="flex items-center gap-1.5 text-[11px] text-forest/70">
                   <CalendarIcon className="h-3 w-3" /> {formatDate(b.publishedAt || b.createdAt)}
                 </div>
                 <Link to={`/blog/${b.slug}`} className="font-display mt-1.5 text-sm font-semibold leading-snug text-forest group-hover:text-emerald transition-colors line-clamp-2">{b.title}</Link>

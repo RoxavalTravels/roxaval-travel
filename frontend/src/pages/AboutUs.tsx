@@ -182,7 +182,7 @@ export function AboutUs() {
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-forest/70">&ldquo;{r.text}&rdquo;</p>
                 <p className="mt-4 text-sm font-semibold text-forest">{r.customer?.user?.fullName || r.reviewerName || t('verifiedTraveler')}</p>
-                {r.country && <p className="text-xs text-forest/50">{r.country}</p>}
+                {r.country && <p className="text-xs text-forest/70">{r.country}</p>}
               </motion.div>
           )}
           </div>

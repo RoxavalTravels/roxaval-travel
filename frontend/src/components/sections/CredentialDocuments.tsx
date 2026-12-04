@@ -53,7 +53,7 @@ export function CredentialDocuments() {
                 </div>
               </button>
               <figcaption className="mt-4 w-0 min-w-full px-1 text-center">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald/10 px-3 py-1 text-xs font-semibold text-emerald">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald/10 px-3 py-1 text-xs font-semibold text-emerald-dark">
                   <BadgeCheckIcon className="h-4 w-4" />{t('docVerified')}
                 </span>
                 <h3 className="mt-3 font-display text-base font-semibold text-forest sm:text-lg">{t(`doc${d.key}Title`)}</h3>

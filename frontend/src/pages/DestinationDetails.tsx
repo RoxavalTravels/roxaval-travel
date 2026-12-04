@@ -118,17 +118,17 @@ export function DestinationDetails() {
           <div className="grid grid-cols-2 gap-4 rounded-3xl bg-white p-6 shadow-soft sm:grid-cols-3">
             <div className="flex flex-col items-center gap-1.5 text-center">
               <CalendarIcon className="h-5 w-5 text-emerald" />
-              <p className="text-xs text-forest/50">{t('detail.bestTimeToVisit')}</p>
+              <p className="text-xs text-forest/70">{t('detail.bestTimeToVisit')}</p>
               <p className="text-sm font-semibold text-forest">{d.bestTimeToVisit || t('detail.yearRound')}</p>
             </div>
             <div className="flex flex-col items-center gap-1.5 text-center">
               <ClockIcon className="h-5 w-5 text-emerald" />
-              <p className="text-xs text-forest/50">{t('detail.openingHours')}</p>
+              <p className="text-xs text-forest/70">{t('detail.openingHours')}</p>
               <p className="text-sm font-semibold text-forest">{d.openingHours || t('detail.alwaysOpen')}</p>
             </div>
             <div className="flex flex-col items-center gap-1.5 text-center">
               <TicketIcon className="h-5 w-5 text-emerald" />
-              <p className="text-xs text-forest/50">{t('detail.entranceFee')}</p>
+              <p className="text-xs text-forest/70">{t('detail.entranceFee')}</p>
               <p className="text-sm font-semibold text-forest">
                 {d.entranceFee?.amount ? `${d.entranceFee.currency} ${d.entranceFee.amount}` : t('detail.free')}
               </p>
@@ -206,7 +206,7 @@ export function DestinationDetails() {
                     <div className="p-5">
                       <h3 className="font-display text-base font-semibold text-forest">{a.name}</h3>
                       <p className="mt-1.5 text-sm text-forest/65 line-clamp-3">{a.description}</p>
-                      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-forest/50">
+                      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-forest/70">
                         {a.estimatedVisitDuration && <span>⏱ {a.estimatedVisitDuration}</span>}
                         {a.entryFee > 0 && <span>🎟 ${a.entryFee}</span>}
                       </div>
@@ -223,7 +223,7 @@ export function DestinationDetails() {
               <h2 className="font-display text-2xl font-semibold text-forest">{t('detail.popularActivities')}</h2>
               <div className="mt-4 flex flex-wrap gap-3">
                 {d.popularActivities.map((a) =>
-              <span key={a} className="flex items-center gap-2 rounded-full bg-emerald/10 px-4 py-2 text-sm font-medium text-emerald">
+              <span key={a} className="flex items-center gap-2 rounded-full bg-emerald/10 px-4 py-2 text-sm font-medium text-emerald-dark">
                     <SparklesIcon className="h-3.5 w-3.5" /> {a}
                   </span>
               )}

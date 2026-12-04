@@ -87,7 +87,7 @@ export function TermsConditions() {
             <button
               key={s.id}
               onClick={() => scrollTo(s.id)}
-              className={`block w-full rounded-xl px-3.5 py-2.5 text-left text-sm transition-colors ${active === s.id ? 'bg-emerald/10 font-semibold text-emerald' : 'text-forest/60 hover:bg-cream'}`}>
+              className={`block w-full rounded-xl px-3.5 py-2.5 text-left text-sm transition-colors ${active === s.id ? 'bg-emerald/10 font-semibold text-emerald-dark' : 'text-forest/60 hover:bg-cream'}`}>
 
                 {s.title}
               </button>
@@ -96,7 +96,7 @@ export function TermsConditions() {
         </aside>
 
         <div className="space-y-10 rounded-3xl bg-white p-6 shadow-soft sm:p-10">
-          <p className="text-sm text-forest/50">{t('lastUpdated')}</p>
+          <p className="text-sm text-forest/70">{t('lastUpdated')}</p>
           {SECTIONS.map((s, i) =>
           <section key={s.id} id={s.id} className="scroll-mt-28 border-t border-forest/10 pt-8 first:border-0 first:pt-0">
               <h2 className="font-display text-xl font-semibold text-forest">{i + 1}. {s.title}</h2>

@@ -41,7 +41,7 @@ export function CoreValues() {
               <div className="absolute inset-0 bg-gradient-to-b from-cream/35 via-cream/55 to-cream/85" />
 
               <div className="relative">
-                <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-emerald/10 text-emerald">
+                <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-emerald/10 text-emerald-dark">
                   <v.icon className="h-7 w-7" />
                 </div>
                 <h3 className="mt-5 font-display text-lg font-semibold text-forest">{t(`coreValues.${v.key}Title`)}</h3>

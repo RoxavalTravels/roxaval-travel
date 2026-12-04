@@ -283,7 +283,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
     return <div className="grid min-h-screen place-items-center bg-cream"><Loader2Icon className="h-6 w-6 animate-spin text-forest/40" /></div>;
   }
   if (!request?.itinerary) {
-    return <div className="grid min-h-screen place-items-center bg-cream text-sm text-forest/50">{t('notReady')}</div>;
+    return <div className="grid min-h-screen place-items-center bg-cream text-sm text-forest/70">{t('notReady')}</div>;
   }
 
   const itin = request.itinerary;
@@ -348,7 +348,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="font-display text-2xl font-semibold text-forest sm:text-3xl">{itin.title || t('defaultTitle', { days: days.length })}</p>
-              <p className="mt-1 text-sm text-forest/50">{t('quotationNo', { ref: request.referenceNumber })}</p>
+              <p className="mt-1 text-sm text-forest/70">{t('quotationNo', { ref: request.referenceNumber })}</p>
             </div>
             {showPrice && !itin.hotelOptionLabels && <div className="rounded-2xl bg-forest px-5 py-3 text-right text-white">
               <p className="text-[10px] font-semibold uppercase tracking-wide text-white/60">{t('totalCost')}</p>
@@ -401,7 +401,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald text-sm font-bold text-white">{d.dayNumber}</div>
                   <div>
                     <p className="font-display text-base font-semibold text-forest">{t('day')} {String(d.dayNumber).padStart(2, '0')}{(d.title?.trim() || d.destinations?.[0]?.name) ? ` (${d.title?.trim() || d.destinations?.[0]?.name})` : ''}</p>
-                    {d.date && <p className="text-xs text-forest/50">{fmtDate(d.date)}</p>}
+                    {d.date && <p className="text-xs text-forest/70">{fmtDate(d.date)}</p>}
                   </div>
                 </div>
 
@@ -421,7 +421,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
                       <div className="min-w-0">
                         <p className="text-sm font-semibold text-forest">{a.activity?.name}</p>
                         <p className="text-[11px] font-medium uppercase tracking-wide text-emerald">{a.activity?.category || t('sightseeing')}</p>
-                        <p className="mt-0.5 text-xs text-forest/50">{t('forTravelers')} {a.adultCount} {t('adults')}{a.childCount ? `, ${a.childCount} ${t('children')}` : ''}{a.infantCount ? `, ${a.infantCount} ${t('infants')}` : ''}</p>
+                        <p className="mt-0.5 text-xs text-forest/70">{t('forTravelers')} {a.adultCount} {t('adults')}{a.childCount ? `, ${a.childCount} ${t('children')}` : ''}{a.infantCount ? `, ${a.infantCount} ${t('infants')}` : ''}</p>
                         {a.activity?.description && <p className="mt-1 text-xs leading-relaxed text-forest/60 line-clamp-3">{a.activity.description}</p>}
                       </div>
                     </div>
@@ -432,7 +432,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cream text-forest"><CarIcon className="h-5 w-5" /></div>
                       <div>
                         <p className="text-sm font-semibold text-forest">{tr.transfer?.name}</p>
-                        <p className="text-xs text-forest/50">{tr.transfer?.type || t('private')} · {tr.transfer?.vehicle?.name || t('vehicle')} × {tr.vehicleCount}</p>
+                        <p className="text-xs text-forest/70">{tr.transfer?.type || t('private')} · {tr.transfer?.vehicle?.name || t('vehicle')} × {tr.vehicleCount}</p>
                       </div>
                     </div>
                   )}
@@ -442,7 +442,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cream text-forest"><PlaneIcon className="h-5 w-5" /></div>
                       <div>
                         <p className="text-sm font-semibold text-forest">{f.airline} {f.flightNumber}</p>
-                        <p className="text-xs text-forest/50">{f.from} → {f.to}{f.departureTime ? ` · ${f.departureTime}` : ''}</p>
+                        <p className="text-xs text-forest/70">{f.from} → {f.to}{f.departureTime ? ` · ${f.departureTime}` : ''}</p>
                       </div>
                     </div>
                   )}
@@ -475,7 +475,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
                                   <span className="flex items-center text-gold">{Array.from({ length: opt.hotel.starRating || 0 }).map((_, s) => <StarIcon key={s} className="h-3 w-3 fill-gold" />)}</span>
                                 }
                               </p>
-                              <p className="text-xs text-forest/50">{opt.hotel.destination?.name}{opt.hotel.address ? ` · ${opt.hotel.address}` : ''}</p>
+                              <p className="text-xs text-forest/70">{opt.hotel.destination?.name}{opt.hotel.address ? ` · ${opt.hotel.address}` : ''}</p>
                               <p className="mt-1 text-xs text-forest/70">
                                 {t('checkIn')} {fmtDate(d.date)} · {t('checkOut')} {nextDate(d.date)}
                                 {(opt.roomTypeRef?.name || opt.roomType) && <> · {t('room')}: {opt.roomTypeRef?.name || opt.roomType}</>}
@@ -499,7 +499,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
                             <span className="flex items-center text-gold">{Array.from({ length: d.hotel.starRating || 0 }).map((_, s) => <StarIcon key={s} className="h-3 w-3 fill-gold" />)}</span>
                           }
                         </p>
-                        <p className="text-xs text-forest/50">{d.hotel.destination?.name}{d.hotel.address ? ` · ${d.hotel.address}` : ''}</p>
+                        <p className="text-xs text-forest/70">{d.hotel.destination?.name}{d.hotel.address ? ` · ${d.hotel.address}` : ''}</p>
                         <p className="mt-1 text-xs text-forest/70">
                           {t('checkIn')} {fmtDate(d.date)} · {t('checkOut')} {nextDate(d.date)}
                           {roomTypeName(d) && <> · {t('room')}: {roomTypeName(d)}</>}
@@ -552,13 +552,13 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
 
         {/* Financial summary */}
         <div className="mt-10 border-t border-forest/10 pt-6 print:mt-6 print:break-inside-avoid">
-          <p className="font-display text-lg font-semibold text-forest">{showPrice ? t('financialSummary') : t('accommodationSummary')} {showPrice && !itin.hotelOptionLabels && <span className="text-sm font-normal text-forest/50">[ in {itin.pricing.currency} ]</span>}</p>
+          <p className="font-display text-lg font-semibold text-forest">{showPrice ? t('financialSummary') : t('accommodationSummary')} {showPrice && !itin.hotelOptionLabels && <span className="text-sm font-normal text-forest/70">[ in {itin.pricing.currency} ]</span>}</p>
 
           {itin.hotelOptionLabels && (confirmedOption || itin.confirmedHotelOption) && (() => {
             const key = confirmedOption || itin.confirmedHotelOption!;
             const label = itin.hotelOptionLabels![key];
             return (
-              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald/10 px-3 py-1 text-xs font-semibold text-emerald print:hidden">
+              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald/10 px-3 py-1 text-xs font-semibold text-emerald-dark print:hidden">
                 <CheckCircleIcon className="h-3.5 w-3.5" />
                 {isCustomerView ? 'You selected' : 'Customer selected'}: Option {key}{label ? ` — ${label}` : ''}
               </div>
@@ -572,11 +572,11 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
                 const optPrice = itin.hotelOptionPrices?.[key];
                 return (
                   <div key={key}>
-                    <p className="mb-1.5 text-sm font-semibold text-forest">Option {key}: {label} {showPrice && optPrice && <span className="font-normal text-forest/50">[ in {itin.pricing.currency} ]</span>}</p>
+                    <p className="mb-1.5 text-sm font-semibold text-forest">Option {key}: {label} {showPrice && optPrice && <span className="font-normal text-forest/70">[ in {itin.pricing.currency} ]</span>}</p>
                     <div className="overflow-x-auto">
                       <table className="w-full min-w-[500px] text-left text-xs">
                         <thead>
-                          <tr className="border-b border-forest/10 text-forest/50">
+                          <tr className="border-b border-forest/10 text-forest/70">
                             <th className="py-2 pr-3 font-semibold">{t('tableHotel')}</th>
                             <th className="py-2 pr-3 font-semibold">{t('tableDestination')}</th>
                             <th className="py-2 pr-3 font-semibold">{t('tableRoomType')}</th>
@@ -602,7 +602,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
                     </div>
                     {showPrice && optPrice && (
                       <div className="mt-2 flex flex-col items-end gap-0.5 text-xs">
-                        {optPrice.discount > 0 && <p className="text-forest/50">{t('discount')}: {formatMoney(optPrice.discount, itin.pricing.currency, docLang)}</p>}
+                        {optPrice.discount > 0 && <p className="text-forest/70">{t('discount')}: {formatMoney(optPrice.discount, itin.pricing.currency, docLang)}</p>}
                         <p className="font-semibold text-forest">{t('total')}: {formatMoney(optPrice.totalPrice, itin.pricing.currency, docLang)}</p>
                       </div>
                     )}
@@ -615,7 +615,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
             <div className="mt-3 overflow-x-auto">
               <table className="w-full min-w-[560px] text-left text-xs">
                 <thead>
-                  <tr className="border-b border-forest/10 text-forest/50">
+                  <tr className="border-b border-forest/10 text-forest/70">
                     <th className="py-2 pr-3 font-semibold">{t('tableHotel')}</th>
                     <th className="py-2 pr-3 font-semibold">{t('tableDestination')}</th>
                     <th className="py-2 pr-3 font-semibold">{t('tableRoomType')}</th>
@@ -644,14 +644,14 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
             {showPrice && !itin.hotelOptionLabels ? (
               <>
                 {itin.pricing.discount > 0 &&
-                  <p className="text-xs text-forest/50">{t('discount')}: {formatMoney(itin.pricing.discount, itin.pricing.currency, docLang)}</p>
+                  <p className="text-xs text-forest/70">{t('discount')}: {formatMoney(itin.pricing.discount, itin.pricing.currency, docLang)}</p>
                 }
                 <p className="font-display text-xl font-bold text-forest">
                   {t('total')}: {formatMoney(itin.pricing.totalPrice, itin.pricing.currency, docLang)}
                 </p>
               </>
             ) : null}
-            <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold ${itin.sightseeingIncluded === false ? 'bg-gold/15 text-forest/70' : 'bg-emerald/10 text-emerald'}`}>
+            <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold ${itin.sightseeingIncluded === false ? 'bg-gold/15 text-forest/70' : 'bg-emerald/10 text-emerald-dark'}`}>
               {itin.sightseeingIncluded === false ? t('sightseeingNotIncluded') : t('sightseeingIncluded')}
             </span>
           </div>
@@ -746,7 +746,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
         }
 
         {/* Footer */}
-        <div className="mt-10 border-t border-forest/10 pt-6 text-center text-xs text-forest/50 print:mt-6 print:break-inside-avoid">
+        <div className="mt-10 border-t border-forest/10 pt-6 text-center text-xs text-forest/70 print:mt-6 print:break-inside-avoid">
           <p className="font-display text-sm font-semibold text-forest">Roxaval Travels</p>
           <p className="mt-1">{WHATSAPP_DISPLAY_SL} &nbsp;|&nbsp; {CONTACT_EMAIL} &nbsp;|&nbsp; {WEBSITE_DISPLAY}</p>
         </div>

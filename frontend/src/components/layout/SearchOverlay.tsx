@@ -140,7 +140,7 @@ export function SearchOverlay({ open, onClose }: Props) {
                 }
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-medium text-forest">{item.title}</span>
-                        {item.subtitle && <span className="block truncate text-xs text-forest/50">{item.subtitle}</span>}
+                        {item.subtitle && <span className="block truncate text-xs text-forest/70">{item.subtitle}</span>}
                       </span>
                     </button>
               )}

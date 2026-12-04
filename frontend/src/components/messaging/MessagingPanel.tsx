@@ -75,7 +75,7 @@ export function MessagingPanel({ requestId }: MessagingPanelProps) {
               }
               <div className={`flex ${isMine ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-sm ${isMine ? 'bg-emerald text-white' : 'bg-cream text-forest'}`}>
-                  <p className={`mb-0.5 text-[11px] font-semibold ${isMine ? 'text-white/70' : 'text-forest/50'}`}>
+                  <p className={`mb-0.5 text-[11px] font-semibold ${isMine ? 'text-white/70' : 'text-forest/70'}`}>
                     {isMine ? t('messaging.you') : m.senderRole === 'admin' ? 'Roxaval Travels' : m.sender?.fullName || t('messaging.customer')}
                   </p>
                   <p className="whitespace-pre-wrap">{m.text}</p>

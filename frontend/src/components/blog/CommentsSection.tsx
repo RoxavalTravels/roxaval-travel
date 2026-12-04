@@ -82,7 +82,7 @@ export function CommentsSection({ blogId }: { blogId: string }) {
         }
         {comments.map((c) =>
         <div key={c._id} className="flex gap-3 rounded-2xl bg-white p-5 shadow-soft">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-emerald/10 text-emerald"><UserCircleIcon className="h-5 w-5" /></span>
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-emerald/10 text-emerald-dark"><UserCircleIcon className="h-5 w-5" /></span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm font-semibold text-forest">{c.customer?.user?.fullName || t('comments.traveler')}</p>

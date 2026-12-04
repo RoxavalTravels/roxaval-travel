@@ -336,7 +336,7 @@ export function BlogDetails() {
         </motion.div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-forest/10 pb-6">
-          <div className="flex items-center gap-4 text-sm text-forest/50">
+          <div className="flex items-center gap-4 text-sm text-forest/70">
             <span className="flex items-center gap-1.5"><CalendarIcon className="h-4 w-4" /> {formatDate(post.publishedAt || post.createdAt)}</span>
             <span className="flex items-center gap-1.5"><EyeIcon className="h-4 w-4" /> {t('details.views', { count: post.views })}</span>
           </div>
@@ -417,7 +417,7 @@ export function BlogDetails() {
                   </div>
                   <div className="p-5">
                     <h3 className="font-display text-base font-semibold text-forest transition-colors group-hover:text-emerald line-clamp-2">{p.title}</h3>
-                    <p className="mt-1.5 text-xs text-forest/50">{formatDate(p.publishedAt || p.createdAt)}</p>
+                    <p className="mt-1.5 text-xs text-forest/70">{formatDate(p.publishedAt || p.createdAt)}</p>
                   </div>
                 </Link>
             )}

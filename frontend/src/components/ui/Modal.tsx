@@ -31,7 +31,7 @@ export function Modal({ open, onClose, title, children, maxWidth = 'max-w-2xl' }
 
             <div className="flex items-center justify-between border-b border-forest/10 px-6 py-5">
               <h2 className="font-display text-lg font-semibold text-forest">{title}</h2>
-              <button onClick={onClose} className="grid h-8 w-8 place-items-center rounded-full text-forest/50 transition-colors hover:bg-cream hover:text-forest">
+              <button onClick={onClose} className="grid h-8 w-8 place-items-center rounded-full text-forest/70 transition-colors hover:bg-cream hover:text-forest">
                 <XIcon className="h-4 w-4" />
               </button>
             </div>

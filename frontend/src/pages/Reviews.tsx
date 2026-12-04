@@ -37,11 +37,11 @@ function ReviewCard({ review, index }: {review: Review;index: number;}) {
           {review.images?.[0] ?
           <img src={review.images[0]} alt={name} className="h-11 w-11 rounded-full object-cover" /> :
 
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-emerald/10 text-sm font-bold text-emerald">{name.charAt(0).toUpperCase()}</span>
+          <span className="grid h-11 w-11 place-items-center rounded-full bg-emerald/10 text-sm font-bold text-emerald-dark">{name.charAt(0).toUpperCase()}</span>
           }
           <div>
             <p className="text-sm font-semibold text-forest">{name}</p>
-            {review.country && <p className="text-xs text-forest/50">{review.country}</p>}
+            {review.country && <p className="text-xs text-forest/70">{review.country}</p>}
           </div>
         </div>
         <ReviewSource source={review.source} className="shrink-0" />
@@ -99,7 +99,7 @@ export function Reviews() {
             <div className="text-center sm:border-r sm:border-forest/10 sm:pr-8">
               <p className="font-display text-5xl font-semibold text-forest">{stats.avgRating.toFixed(1)}</p>
               <div className="mt-2 flex justify-center"><Stars rating={Math.round(stats.avgRating)} size="h-5 w-5" /></div>
-              <p className="mt-2 text-sm text-forest/50">{t('reviewCount', { count: stats.totalReviews })}</p>
+              <p className="mt-2 text-sm text-forest/70">{t('reviewCount', { count: stats.totalReviews })}</p>
             </div>
             <div className="space-y-2">
               {RATING_OPTIONS.map((r) => {

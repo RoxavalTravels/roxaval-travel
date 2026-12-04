@@ -29,8 +29,8 @@ function ArticleCard({ post, large = false }: {post: BlogListItem;large?: boolea
         <OptImg w={800} src={resolveImage(post.featuredImage)} alt={post.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
       </div>
       <div className="p-6">
-        <div className="flex items-center gap-3 text-xs text-forest/50">
-          <span className="rounded-full bg-emerald/10 px-2.5 py-1 font-semibold uppercase tracking-wide text-emerald">{post.category}</span>
+        <div className="flex items-center gap-3 text-xs text-forest/70">
+          <span className="rounded-full bg-emerald/10 px-2.5 py-1 font-semibold uppercase tracking-wide text-emerald-dark">{post.category}</span>
           <span className="flex items-center gap-1"><CalendarIcon className="h-3.5 w-3.5" /> {formatDate(post.publishedAt || post.createdAt)}</span>
         </div>
         <h2 className={`font-display mt-3 font-semibold text-forest transition-colors group-hover:text-emerald ${large ? 'text-2xl' : 'text-lg'}`}>{post.title}</h2>
@@ -97,7 +97,7 @@ export function Blog() {
           {featured &&
           <motion.div initial={isInitialPublicRoute() ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mt-12 grid gap-8 overflow-hidden rounded-[2rem] bg-cream shadow-lift lg:grid-cols-2">
               <Link to={`/blog/${featured.slug}`} className="block h-64 overflow-hidden lg:h-full">
-                <OptImg w={1280} src={resolveImage(featured.featuredImage)} alt={featured.title} className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
+                <OptImg w={1280} loading="eager" fetchPriority="high" src={resolveImage(featured.featuredImage)} alt={featured.title} className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
               </Link>
               <div className="flex flex-col justify-center p-8 sm:p-12">
                 <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-gold/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-forest"><FlameIcon className="h-3.5 w-3.5 text-gold" /> {t('list.featuredStory')}</span>

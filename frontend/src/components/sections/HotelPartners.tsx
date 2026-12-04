@@ -53,7 +53,7 @@ export function HotelPartners() {
 
             <img src={partner.logo} alt={partner.name} className="h-14 max-w-full object-contain" />
             }
-              <p className="font-display text-center text-xs font-semibold tracking-wide text-forest/50">{partner.name}</p>
+              <p className="font-display text-center text-xs font-semibold tracking-wide text-forest/70">{partner.name}</p>
             </div>
           )}
         </div>

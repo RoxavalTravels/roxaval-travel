@@ -228,7 +228,7 @@ export function CustomTourWizard() {
   if (!user) {
     return (
       <div className="mx-auto max-w-lg rounded-3xl bg-white p-12 text-center shadow-lift">
-        <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-emerald/10 text-emerald">
+        <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-emerald/10 text-emerald-dark">
           <LockIcon className="h-8 w-8" />
         </div>
         <h3 className="mt-6 font-display text-2xl font-semibold text-forest">{copy("Sign In to Design Your Trip")}</h3>
@@ -243,7 +243,7 @@ export function CustomTourWizard() {
   if (submitted) {
     return (
       <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="rounded-3xl bg-white p-12 text-center shadow-lift max-w-2xl mx-auto">
-        <div className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-emerald/10 text-emerald">
+        <div className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-emerald/10 text-emerald-dark">
           <CheckIcon className="h-10 w-10" />
         </div>
         <h3 className="mt-6 font-display text-3xl font-semibold text-forest">{copy("Inquiry Submitted Successfully!")}</h3>
@@ -281,7 +281,7 @@ export function CustomTourWizard() {
       </div>
 
       {prefillPackage &&
-      <div className="flex items-center justify-between gap-3 bg-emerald/10 px-8 py-3 text-sm text-emerald">
+      <div className="flex items-center justify-between gap-3 bg-emerald/10 px-8 py-3 text-sm text-emerald-dark">
           <span className="flex items-center gap-2">
             <SparklesIcon className="h-4 w-4 shrink-0" />
             {copy("Pre-filled from")} <strong className="font-semibold">{prefillPackage.name}</strong> {copy("- feel free to adjust anything below.")}
@@ -293,7 +293,7 @@ export function CustomTourWizard() {
       }
 
       {!prefillPackage && prefillDestinationName &&
-      <div className="flex items-center justify-between gap-3 bg-emerald/10 px-8 py-3 text-sm text-emerald">
+      <div className="flex items-center justify-between gap-3 bg-emerald/10 px-8 py-3 text-sm text-emerald-dark">
           <span className="flex items-center gap-2">
             <SparklesIcon className="h-4 w-4 shrink-0" />
             <strong className="font-semibold">{prefillDestinationName}</strong> {copy("has been added to your destinations - feel free to adjust anything below.")}
@@ -325,7 +325,7 @@ export function CustomTourWizard() {
                 </div>
                 {formData.childAges.length > 0 &&
                 <div className="sm:col-span-2">
-                    <label className="mb-2 block text-sm font-medium text-forest">{copy("Children's Ages")} <span className="font-normal text-forest/50">{copy("(helps us set up the right room & bed configuration)")}</span></label>
+                    <label className="mb-2 block text-sm font-medium text-forest">{copy("Children's Ages")} <span className="font-normal text-forest/70">{copy("(helps us set up the right room & bed configuration)")}</span></label>
                     <div className="flex flex-wrap gap-2">
                       {formData.childAges.map((age, i) =>
                     <input
@@ -343,7 +343,7 @@ export function CustomTourWizard() {
                 }
                 {formData.infantAges.length > 0 &&
                 <div className="sm:col-span-2">
-                    <label className="mb-2 block text-sm font-medium text-forest">{copy("Infants' Ages")} <span className="font-normal text-forest/50">{copy("(in years)")}</span></label>
+                    <label className="mb-2 block text-sm font-medium text-forest">{copy("Infants' Ages")} <span className="font-normal text-forest/70">{copy("(in years)")}</span></label>
                     <div className="flex flex-wrap gap-2">
                       {formData.infantAges.map((age, i) =>
                     <input
@@ -380,7 +380,7 @@ export function CustomTourWizard() {
                   onCustomValuesChange={(values) => setFormData((prev) => ({ ...prev, customDestinations: values }))} />
 
                 </div>
-                {destinationsLoading ? <p className="text-sm text-forest/50">{copy("Loading destinations…")}</p> :
+                {destinationsLoading ? <p className="text-sm text-forest/70">{copy("Loading destinations…")}</p> :
               <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-4">
                   {destinations.map((d) =>
                 <div key={d._id} onClick={() => toggleSelection('selectedDestinations', d._id)} className={`group relative cursor-pointer overflow-hidden rounded-2xl border-2 transition-all ${formData.selectedDestinations.includes(d._id) ? 'border-emerald shadow-md' : 'border-transparent'}`}>
@@ -415,9 +415,9 @@ export function CustomTourWizard() {
                   onCustomValuesChange={(values) => setFormData((prev) => ({ ...prev, customActivities: values }))} />
 
                 </div>
-                {activitiesLoading ? <p className="text-sm text-forest/50">{copy("Loading activities…")}</p> :
+                {activitiesLoading ? <p className="text-sm text-forest/70">{copy("Loading activities…")}</p> :
               activitiesForSelectedDestinations.length === 0 ?
-              <p className="text-sm text-forest/50">{copy("No catalog activities found for your selected destinations yet - you can still add one by typing its name above.")}</p> :
+              <p className="text-sm text-forest/70">{copy("No catalog activities found for your selected destinations yet - you can still add one by typing its name above.")}</p> :
 
               <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-4">
                   {activitiesForSelectedDestinations.map((a) =>
@@ -461,7 +461,7 @@ export function CustomTourWizard() {
                 </div>
                 <div>
                   <label className="mb-3 block font-semibold text-forest">{copy("Would you like sightseeing & activities included in your quote?")}</label>
-                  <p className="mb-3 text-sm text-forest/50">{copy("This helps us quote you accurately - you can arrange your own sightseeing to lower the cost, or have us include it all.")}</p>
+                  <p className="mb-3 text-sm text-forest/70">{copy("This helps us quote you accurately - you can arrange your own sightseeing to lower the cost, or have us include it all.")}</p>
                   <div className="flex flex-wrap gap-3">
                     {SIGHTSEEING_PREFERENCE_OPTIONS.map((opt) =>
                   <button type="button" key={opt} onClick={() => setFormData({ ...formData, sightseeingPreference: opt })} className={`rounded-full px-6 py-2.5 text-sm font-medium transition-colors ${formData.sightseeingPreference === opt ? 'bg-emerald text-white' : 'bg-cream text-forest hover:bg-emerald/10'}`}>{copy(opt)}</button>
@@ -508,16 +508,16 @@ export function CustomTourWizard() {
                   <p className="text-sm text-forest/60">{user.email}</p>
                 </div>
                 <dl className="grid gap-3 sm:grid-cols-2 text-sm">
-                  <div><dt className="text-forest/50">{copy("Arrival")}</dt><dd className="font-medium text-forest">{formData.arrivalDate || '-'} · {formData.days} {copy("days")}</dd></div>
-                  <div><dt className="text-forest/50">{copy("Travelers")}</dt><dd className="font-medium text-forest">{formData.adults} {copy("adults,")} {formData.children} {copy("children,")} {formData.infants} {copy("infants")}</dd></div>
-                  <div><dt className="text-forest/50">{copy("Destinations")}</dt><dd className="font-medium text-forest">{formData.selectedDestinations.length + formData.customDestinations.length} {copy("selected")}</dd></div>
-                  <div><dt className="text-forest/50">{copy("Activities")}</dt><dd className="font-medium text-forest">{formData.selectedActivities.length + formData.customActivities.length} {copy("selected")}</dd></div>
-                  <div><dt className="text-forest/50">{copy("Hotel Category")}</dt><dd className="font-medium text-forest">{copy(HOTEL_CATEGORIES.find((c) => c.value === formData.hotelCategory)?.label || formData.hotelCategory)}</dd></div>
-                  <div><dt className="text-forest/50">{copy("Room Type")}</dt><dd className="font-medium text-forest">{copy(formData.roomTypePreference || '-')}</dd></div>
-                  <div><dt className="text-forest/50">{copy("Travel Style")}</dt><dd className="font-medium text-forest">{copy(formData.travelStyle)}</dd></div>
-                  <div><dt className="text-forest/50">{copy("Vehicle Type")}</dt><dd className="font-medium text-forest">{copy(formData.transportPreference)}</dd></div>
-                  <div><dt className="text-forest/50">{copy("Guide Required")}</dt><dd className="font-medium text-forest">{copy(formData.guideRequired ? 'Yes' : 'No')}</dd></div>
-                  <div><dt className="text-forest/50">{copy("Sightseeing Included")}</dt><dd className="font-medium text-forest">{copy(formData.sightseeingPreference)}</dd></div>
+                  <div><dt className="text-forest/70">{copy("Arrival")}</dt><dd className="font-medium text-forest">{formData.arrivalDate || '-'} · {formData.days} {copy("days")}</dd></div>
+                  <div><dt className="text-forest/70">{copy("Travelers")}</dt><dd className="font-medium text-forest">{formData.adults} {copy("adults,")} {formData.children} {copy("children,")} {formData.infants} {copy("infants")}</dd></div>
+                  <div><dt className="text-forest/70">{copy("Destinations")}</dt><dd className="font-medium text-forest">{formData.selectedDestinations.length + formData.customDestinations.length} {copy("selected")}</dd></div>
+                  <div><dt className="text-forest/70">{copy("Activities")}</dt><dd className="font-medium text-forest">{formData.selectedActivities.length + formData.customActivities.length} {copy("selected")}</dd></div>
+                  <div><dt className="text-forest/70">{copy("Hotel Category")}</dt><dd className="font-medium text-forest">{copy(HOTEL_CATEGORIES.find((c) => c.value === formData.hotelCategory)?.label || formData.hotelCategory)}</dd></div>
+                  <div><dt className="text-forest/70">{copy("Room Type")}</dt><dd className="font-medium text-forest">{copy(formData.roomTypePreference || '-')}</dd></div>
+                  <div><dt className="text-forest/70">{copy("Travel Style")}</dt><dd className="font-medium text-forest">{copy(formData.travelStyle)}</dd></div>
+                  <div><dt className="text-forest/70">{copy("Vehicle Type")}</dt><dd className="font-medium text-forest">{copy(formData.transportPreference)}</dd></div>
+                  <div><dt className="text-forest/70">{copy("Guide Required")}</dt><dd className="font-medium text-forest">{copy(formData.guideRequired ? 'Yes' : 'No')}</dd></div>
+                  <div><dt className="text-forest/70">{copy("Sightseeing Included")}</dt><dd className="font-medium text-forest">{copy(formData.sightseeingPreference)}</dd></div>
                 </dl>
 
                 <div>

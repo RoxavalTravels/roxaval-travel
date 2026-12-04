@@ -64,7 +64,7 @@ export function RecentActivityFeed() {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-forest">{customerNotification(n).title}</p>
-                <p className="mt-0.5 line-clamp-1 text-xs text-forest/50">{customerNotification(n).message}</p>
+                <p className="mt-0.5 line-clamp-1 text-xs text-forest/70">{customerNotification(n).message}</p>
               </div>
             </div>);
 
