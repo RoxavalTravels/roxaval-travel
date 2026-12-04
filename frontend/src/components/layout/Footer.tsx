@@ -61,7 +61,7 @@ export function Footer() {
           <div className="relative flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white">{t('footer.newsletterTitle')}</h2>
-              <p className="mt-2 text-cream/95 text-sm">{t('footer.newsletterSubtitle')}</p>
+              <p className="mt-2 text-white text-sm">{t('footer.newsletterSubtitle')}</p>
             </div>
             {status === 'submitted' ?
             <div className="flex items-center gap-2 rounded-full bg-white/10 px-6 py-3.5 text-sm font-semibold text-white">
