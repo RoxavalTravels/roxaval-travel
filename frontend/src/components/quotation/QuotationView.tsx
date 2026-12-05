@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeftIcon, ArrowRightIcon, BedDoubleIcon, CalendarIcon, CarIcon, CheckCircleIcon, LanguagesIcon, Loader2Icon, MapPinIcon, PlaneIcon, PrinterIcon, StarIcon, UsersIcon } from 'lucide-react';
 import { WHATSAPP_DISPLAY_SL, CONTACT_EMAIL, WEBSITE_DISPLAY } from '../../lib/contact';
-import { apiGetOne, apiPatch } from '../../lib/api';
+import { apiGetOne, apiPatch, ApiRequestError } from '../../lib/api';
 import { getCurrentLanguage, SUPPORTED_LANGUAGES, type SupportedLanguageCode } from '../../i18n';
 import { NotesBlock } from './NotesBlock';
 import { RouteMap } from './RouteMap';
@@ -227,6 +227,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
   const [viewingOptionKey, setViewingOptionKey] = useState<string>('A');
   const [confirmingOption, setConfirmingOption] = useState<string | null>(null);
   const [confirmedOption, setConfirmedOption] = useState<string | null>(null);
+  const [optionError, setOptionError] = useState<string | null>(null);
 
   const isCustomerView = endpoint.includes('/my-requests/');
   const requestId = endpoint.split('/').filter(Boolean).pop();
@@ -270,10 +271,14 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
   const handleConfirmOption = async (optionKey: string) => {
     if (!requestId || confirmingOption) return;
     setConfirmingOption(optionKey);
+    setOptionError(null);
     try {
       await apiPatch(`/custom-tours/${requestId}/confirm-hotel-option`, { optionKey });
       setConfirmedOption(optionKey);
       setViewingOptionKey(optionKey);
+    } catch (err) {
+      // e.g. a booking already exists for this quotation, so the choice is locked
+      setOptionError(err instanceof ApiRequestError ? err.message : 'Your selection could not be saved. Please try again.');
     } finally {
       setConfirmingOption(null);
     }
@@ -698,6 +703,7 @@ export function QuotationView({ endpoint, backHref }: { endpoint: string; backHr
                   );
                 })}
               </div>
+              {optionError && <p role="alert" className="mt-3 text-xs font-semibold text-red-700">{optionError}</p>}
             </div>
           )}
         </div>
