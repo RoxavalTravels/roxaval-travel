@@ -81,6 +81,8 @@ const AdminQuotationPreview = lazy(() => import('./admin/pages/custom-requests/Q
 const AdminDocumentsList = lazy(() => import('./admin/pages/documents/List').then((m) => ({ default: m.AdminDocumentsList })));
 const AdminNotifications = lazy(() => import('./admin/pages/notifications/Notifications').then((m) => ({ default: m.AdminNotifications })));
 const AdminContactList = lazy(() => import('./admin/pages/contact/List').then((m) => ({ default: m.AdminContactList })));
+const AdminMetaLeadsList = lazy(() => import('./admin/pages/meta-leads/List').then((m) => ({ default: m.AdminMetaLeadsList })));
+const AdminWhatsAppConversations = lazy(() => import('./admin/pages/whatsapp/Conversations').then((m) => ({ default: m.AdminWhatsAppConversations })));
 const AdminBirthdaysList = lazy(() => import('./admin/pages/birthdays/List').then((m) => ({ default: m.AdminBirthdaysList })));
 
 const RouteFallback = () =>
@@ -203,6 +205,8 @@ export function App() {
             <Route path="contact" element={<AdminContactList />} />
 
             <Route path="birthdays" element={<AdminBirthdaysList />} />
+            <Route path="meta-leads" element={<AdminMetaLeadsList />} />
+            <Route path="whatsapp" element={<AdminWhatsAppConversations />} />
 
             <Route path="notifications" element={<AdminNotifications />} />
           </Route>

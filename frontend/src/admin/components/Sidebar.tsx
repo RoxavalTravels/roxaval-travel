@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { useUnreadCount } from '../../hooks/useUnreadCount';
+import { useAdminAuth } from '../context/AdminAuthContext';
 import {
   LayoutDashboardIcon,
   PackageIcon,
@@ -20,6 +21,8 @@ import {
   ArrowLeftRightIcon,
   MailIcon,
   CakeIcon,
+  MegaphoneIcon,
+  MessageCircleIcon,
   XIcon } from
 'lucide-react';
 
@@ -63,7 +66,10 @@ const navGroups = [
 },
 {
   label: 'System',
-  items: [{ to: '/admin/settings', label: 'Settings', icon: SettingsIcon }]
+  items: [
+  { to: '/admin/meta-leads', label: 'Meta Leads', icon: MegaphoneIcon, superAdminOnly: true },
+  { to: '/admin/whatsapp', label: 'WhatsApp', icon: MessageCircleIcon, superAdminOnly: true },
+  { to: '/admin/settings', label: 'Settings', icon: SettingsIcon }]
 }];
 
 
@@ -74,6 +80,8 @@ interface SidebarProps {
 
 export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
   const customRequestsUnread = useUnreadCount('CustomTourRequest');
+  const { user } = useAdminAuth();
+  const isSuperAdmin = user?.role === 'superadmin';
 
   const content =
   <div className="flex h-full flex-col bg-forest text-cream">
@@ -92,7 +100,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
       <div key={group.label}>
             <p className="px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-cream/40">{group.label}</p>
             <div className="mt-2 space-y-1">
-              {group.items.map((item) =>
+              {group.items.filter((item) => !('superAdminOnly' in item && item.superAdminOnly) || isSuperAdmin).map((item) =>
           <NavLink
             key={item.to}
             to={item.to}

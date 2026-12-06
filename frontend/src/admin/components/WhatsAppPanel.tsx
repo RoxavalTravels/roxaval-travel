@@ -8,7 +8,7 @@ interface WhatsAppLog {
   _id: string;
   template: string;
   toPhone?: string;
-  status: 'queued' | 'sent' | 'delivered' | 'read' | 'failed' | 'skipped';
+  status: 'queued' | 'processing' | 'retry' | 'sent' | 'delivered' | 'read' | 'failed' | 'dead' | 'skipped';
   error?: string;
   sentAt?: string;
   createdAt: string;
@@ -16,6 +16,9 @@ interface WhatsAppLog {
 
 const STATUS_STYLE: Record<WhatsAppLog['status'], string> = {
   queued: 'bg-slate-100 text-slate-600',
+  processing: 'bg-slate-100 text-slate-600',
+  retry: 'bg-amber-50 text-amber-700',
+  dead: 'bg-red-50 text-red-700',
   sent: 'bg-blue-50 text-blue-700',
   delivered: 'bg-emerald-50 text-emerald-700',
   read: 'bg-emerald-100 text-emerald-800',
@@ -43,7 +46,7 @@ export function WhatsAppPanel({ bookingId, bookingStatus }: { bookingId: string;
     setSending(true);
     try {
       await apiPost(`/bookings/${bookingId}/whatsapp/resend`);
-      toast('WhatsApp confirmation processed.');
+      toast('WhatsApp confirmation queued. It is sent within a few minutes.');
       await load();
     } catch (err) {
       toast(err instanceof ApiRequestError ? err.message : 'Could not send the WhatsApp message.', 'error');
