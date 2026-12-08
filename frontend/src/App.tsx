@@ -37,6 +37,7 @@ const ContactUs = lazy(() => import('./pages/ContactUs').then((m) => ({ default:
 const Blog = lazy(() => import('./pages/Blog').then((m) => ({ default: m.Blog })));
 const BlogDetails = lazy(() => import('./pages/BlogDetails').then((m) => ({ default: m.BlogDetails })));
 const Reviews = lazy(() => import('./pages/Reviews').then((m) => ({ default: m.Reviews })));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy').then((m) => ({ default: m.PrivacyPolicy })));
 const TermsConditions = lazy(() => import('./pages/TermsConditions').then((m) => ({ default: m.TermsConditions })));
 const Profile = lazy(() => import('./pages/Profile').then((m) => ({ default: m.Profile })));
 
@@ -131,6 +132,7 @@ export function App() {
           <Route path="/blog/:slug" element={<BlogDetails />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/terms" element={<TermsConditions />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/profile" element={<RequireAuth><Profile /></RequireAuth>} />
           <Route path="/account-settings" element={<RequireAuth><Navigate to="/profile" replace /></RequireAuth>} />
           <Route path="*" element={<div className="min-h-screen pt-32 text-center text-forest"><h1 className="text-3xl">404</h1><a href="/" className="mt-6 inline-block underline">Roxaval Travels</a></div>} />

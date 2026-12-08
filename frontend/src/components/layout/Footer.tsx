@@ -51,6 +51,7 @@ export function Footer() {
     { label: t('footer.tailorMadeTours'), href: '/packages#custom-tour' },
     { label: t('nav.reviews'), href: '/reviews' },
     { label: t('nav.terms'), href: '/terms' },
+    { label: t('footer.privacyPolicy'), href: '/privacy-policy' },
   ];
 
   return (

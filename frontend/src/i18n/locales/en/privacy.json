@@ -1,0 +1,109 @@
+{
+  "eyebrow": "Your Privacy Matters",
+  "pageTitle": "Privacy Policy",
+  "subtitle": "How Roxaval Travels collects, uses and protects your personal information.",
+  "lastUpdated": "Last updated: December 2026.",
+  "contactEmail": "bookings@roxavaltravels.com",
+  "sections": [
+    {
+      "id": "who",
+      "title": "Who we are",
+      "paragraphs": [
+        "Roxaval Travels (\"we\", \"us\") is a Sri Lanka-based travel company that designs and operates tailor-made tours. This policy explains what personal data we handle when you visit www.roxavaltravels.com, contact us, request a quotation, make a booking, or submit your details through a Facebook or Instagram lead form."
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Information we collect",
+      "paragraphs": [
+        "We collect only what we need to answer your enquiry and organise your trip:"
+      ],
+      "bullets": [
+        "Contact details: your name, email address, phone number and country.",
+        "Trip details: travel dates, number and ages of travellers, preferences, hotel and activity choices, and any notes you send us.",
+        "Booking and payment records: booking references, quotations, payment confirmations and bank-transfer receipts you upload.",
+        "Account details if you create a customer account, and messages you send us by email, our website or WhatsApp.",
+        "Technical data such as your browser type and the language you choose on the site."
+      ]
+    },
+    {
+      "id": "meta",
+      "title": "Facebook and Instagram lead forms",
+      "paragraphs": [
+        "When you submit an instant form on one of our Facebook or Instagram ads, Meta passes the answers to us through the Meta Lead Ads service. This normally includes your full name, email address and phone number, plus any other answers you chose to give on the form (for example travel dates or country).",
+        "We use this information only to contact you about your enquiry, to prepare a quotation and to arrange your tour. We do not sell it and we do not use it for unrelated advertising."
+      ]
+    },
+    {
+      "id": "use",
+      "title": "How we use your information",
+      "bullets": [
+        "To reply to enquiries and prepare quotations and itineraries.",
+        "To confirm and manage bookings, arrange hotels, drivers and activities, and take payments.",
+        "To send booking confirmations, vouchers and important trip updates.",
+        "To keep our records, meet legal and accounting obligations, and prevent fraud or misuse.",
+        "To improve our website and services."
+      ]
+    },
+    {
+      "id": "whatsapp",
+      "title": "WhatsApp messages",
+      "paragraphs": [
+        "If you give us your phone number, we may contact you on WhatsApp using the WhatsApp Business Platform provided by Meta. We use it to send booking confirmations and to answer your questions. Messages you exchange with us are stored in our booking system so that our team can follow up. WhatsApp and Meta process messages under their own privacy terms.",
+        "If you prefer not to be contacted on WhatsApp, tell us and we will use email or phone instead."
+      ]
+    },
+    {
+      "id": "sharing",
+      "title": "Who we share it with",
+      "paragraphs": [
+        "We share only what is necessary with the people who deliver your trip and our services: hotels, drivers and activity providers; payment and banking partners; our website, email and cloud hosting providers; and Meta for the lead-form and WhatsApp services described above. We may also disclose information when the law requires it. We never sell your personal data."
+      ]
+    },
+    {
+      "id": "retention",
+      "title": "How long we keep it",
+      "bullets": [
+        "The raw lead data we receive from Meta is automatically deleted from our system 30 days after we receive it. The enquiry we create from it (your contact details and trip request) is kept as an ordinary enquiry record.",
+        "Enquiry, booking and payment records are kept for as long as we need them to provide the service and to meet legal, tax and accounting duties, and are then deleted or anonymised.",
+        "Customer account data is kept until you ask us to delete the account."
+      ]
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies and analytics",
+      "paragraphs": [
+        "Our website uses only the storage it needs to work: for example to keep you signed in to your customer account and to remember the language you choose. We do not currently use advertising cookies or third-party analytics trackers on the site. If this changes, we will update this page and ask for consent where the law requires it. You can block or delete cookies in your browser settings, but some features may then not work."
+      ]
+    },
+    {
+      "id": "rights",
+      "title": "Your rights and deleting your data",
+      "paragraphs": [
+        "You can ask us at any time to see, correct or delete the personal data we hold about you, to stop contacting you, or to withdraw a consent you gave. To make a data deletion request, email bookings@roxavaltravels.com from the address you used with us (or tell us the name and phone number on your enquiry) and say what you would like deleted. We will confirm your request and complete it within 30 days. We may keep a limited record where the law requires it (for example invoices for completed bookings).",
+        "If you submitted a Facebook or Instagram lead form, you can also remove it from your Facebook activity; to have us delete the copy we hold, contact us as above."
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "paragraphs": [
+        "We use access controls, encrypted connections (HTTPS) and restricted staff access to protect your data. No method of transmission or storage is completely secure, but we work to keep your information safe and to limit who can see it."
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contact us",
+      "paragraphs": [
+        "Roxaval Travels, Sri Lanka. For any privacy question or request, email bookings@roxavaltravels.com (general enquiries: info@roxavaltravels.com) or call +94 77 880 3522."
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "paragraphs": [
+        "We may update this policy from time to time. The date at the top shows when it was last changed. Please check it occasionally."
+      ]
+    }
+  ]
+}

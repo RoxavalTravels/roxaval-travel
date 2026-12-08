@@ -33,6 +33,7 @@ export const defaultSlugs: Record<string, Record<Language, string>> = {
   '/blog': { en: 'blog', de: 'blog', fr: 'blog' },
   '/reviews': { en: 'reviews', de: 'bewertungen', fr: 'avis' },
   '/terms': { en: 'terms', de: 'bedingungen', fr: 'conditions' },
+  '/privacy-policy': { en: 'privacy-policy', de: 'datenschutz', fr: 'politique-de-confidentialite' },
 };
 export function pageTranslation(pageKey: string, locale: Language) {
   return translations.find(row => row.pageKey === cleanPath(pageKey) && row.locale === locale);
