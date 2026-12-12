@@ -17,6 +17,7 @@ interface Summary {
   lastMessageAt: string | null;
   lastMessage: string | null;
   windowOpen: boolean;
+  optedOut?: boolean;
 }
 
 interface ChatMessage {
@@ -177,7 +178,9 @@ export function AdminWhatsAppConversations() {
                 <div ref={bottom} />
               </div>
               <div className="border-t border-forest/10 p-4">
-                {detail.windowOpen ? (
+                {detail.optedOut ? (
+                  <p role="status" className="rounded-lg bg-red-50 p-3 text-xs text-red-800">This customer sent STOP and opted out of WhatsApp messages. Nothing can be sent until they send START.</p>
+                ) : detail.windowOpen ? (
                   <>
                     <p className="mb-2 text-xs text-forest/60">Reply window open until {detail.windowClosesAt ? formatDateTime(detail.windowClosesAt) : ''}.</p>
                     <div className="flex gap-2">
