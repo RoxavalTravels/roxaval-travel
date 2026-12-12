@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AlertTriangleIcon, CheckIcon, ChevronDownIcon, ChevronUpIcon, DownloadIcon, EyeIcon, Loader2Icon, MessageCircleIcon, PencilIcon, PlusIcon, SaveIcon, SendIcon, TrashIcon, UserCheckIcon, WandSparklesIcon, XIcon } from 'lucide-react';
 import { apiGetAll, apiGetOne, apiPatch, apiPost, ApiRequestError } from '../../../lib/api';
 import { whatsAppLink } from '../../../lib/contact';
+import { formatMoney } from '../../../lib/money';
+import { QUOTE_CURRENCIES, usdRate, convertPricingFromUsd, convertPricingToUsd } from '../../../lib/quoteCurrency';
 import { formatDate, formatDateTime } from '../../../lib/date';
 import { useToast } from '../../components/ToastProvider';
 import { useConfirm } from '../../components/ConfirmDialog';
@@ -330,7 +332,7 @@ interface ItineraryDetail {
   hotels: { _id: string; name: string }[];
   tourGuide?: { _id: string; name: string };
   vehicle?: { _id: string; name: string };
-  pricing: { basePrice: number; markupAmount?: number; discount: number; totalPrice: number; currency: string; pricePerPerson: boolean; showPrice?: boolean };
+  pricing: { basePrice: number; markupAmount?: number; discount: number; totalPrice: number; currency: string; fxRate?: number | null; pricePerPerson: boolean; showPrice?: boolean };
   sightseeingIncluded?: boolean;
   adminNotes: string;
   customerFacingNotes: string;
@@ -568,7 +570,17 @@ export function AdminCustomRequestDetail() {
   const [markupAmount, setMarkupAmount] = useState(0);
   const [discount, setDiscount] = useState(0);
   const [totalPrice, setTotalPrice] = useState(0);
-  const [currency, setCurrency] = useState('USD');
+  // Quotations are costed in USD (every number in this editor is USD). `quoteCurrency` is only what the customer
+  // sees: on save the USD amounts are converted at `fxRate` (see lib/quoteCurrency.ts). A legacy quotation typed
+  // directly in another currency has no rate: it is edited as-is in that currency and the picker is locked.
+  const [quoteCurrency, setQuoteCurrency] = useState('USD');
+  const [legacyCurrency, setLegacyCurrency] = useState<string | null>(null);
+  const [savedFx, setSavedFx] = useState<{ currency: string; rate: number } | null>(null);
+  const [euroRates, setEuroRates] = useState<Record<string, number>>({});
+  const currency = legacyCurrency ?? 'USD'; // currency of the numbers being edited
+  const currentRate = usdRate(quoteCurrency, euroRates);
+  const fxRate = legacyCurrency ? 1 : savedFx && savedFx.currency === quoteCurrency ? savedFx.rate : currentRate;
+  const effectiveQuoteCurrency = legacyCurrency ?? (fxRate ? quoteCurrency : 'USD'); // never save a currency without a rate
   const [showPrice, setShowPrice] = useState(true);
   const [sightseeingIncluded, setSightseeingIncluded] = useState(true);
   const [adminNotes, setAdminNotes] = useState('');
@@ -633,8 +645,14 @@ export function AdminCustomRequestDetail() {
   }, []);
 
   useEffect(() => {
+    apiGetOne<{ euroRates?: Record<string, number> }>('/settings').then((r) => setEuroRates(r.euroRates || {})).catch(() => setEuroRates({}));
+  }, []);
+
+  useEffect(() => {
     if (!request) return;
-    setCurrency(request.estimatedBudget?.currency || 'USD');
+    setQuoteCurrency(request.estimatedBudget?.currency || 'USD');
+    setLegacyCurrency(null);
+    setSavedFx(null);
     if (request.itinerary && !forceEdit && !['Draft', 'Changes Requested', 'Rejected'].includes(request.itinerary.status)) return;
     previousVehicleDays.current = request.itinerary?.days.length ?? 1;
     if (request.itinerary) {
@@ -717,11 +735,19 @@ export function AdminCustomRequestDetail() {
       if (itin.hotelOptionLabels) {
         setActiveOptionKey(Object.keys(itin.hotelOptionLabels)[0] || 'A');
       }
-      setBasePrice(itin.pricing.basePrice);
-      setMarkupAmount(itin.pricing.markupAmount ?? 0);
-      setDiscount(itin.pricing.discount);
-      setTotalPrice(itin.pricing.totalPrice);
-      setCurrency(itin.pricing.currency);
+      const savedCur = itin.pricing.currency || 'USD';
+      const savedRate = savedCur !== 'USD' && itin.pricing.fxRate && itin.pricing.fxRate > 0 ? itin.pricing.fxRate : null;
+      // Reopen a converted quotation in USD (reverse of what was saved); one with no rate is a legacy hand-typed currency.
+      const toEditor = <T extends { basePrice: number; markupAmount?: number; discount: number; totalPrice: number }>(m: T): T => (savedRate ? convertPricingToUsd(m, savedRate) : m);
+      const usdPricing = toEditor({ basePrice: itin.pricing.basePrice, markupAmount: itin.pricing.markupAmount ?? 0, discount: itin.pricing.discount, totalPrice: itin.pricing.totalPrice });
+      setBasePrice(usdPricing.basePrice);
+      setMarkupAmount(usdPricing.markupAmount ?? 0);
+      setDiscount(usdPricing.discount);
+      setTotalPrice(usdPricing.totalPrice);
+      if (savedRate) setHotelOptionPrices(Object.fromEntries(Object.entries(itin.hotelOptionPrices ?? {}).map(([k, v]) => [k, toEditor(v)])));
+      setQuoteCurrency(savedCur);
+      setSavedFx(savedRate ? { currency: savedCur, rate: savedRate } : null);
+      setLegacyCurrency(savedCur !== 'USD' && !savedRate ? savedCur : null);
       setShowPrice(itin.pricing.showPrice ?? true);
       setSightseeingIncluded(itin.sightseeingIncluded ?? true);
       setAdminNotes(itin.adminNotes);
@@ -813,7 +839,7 @@ export function AdminCustomRequestDetail() {
     title, summary, bannerImage,
     days: days.map(({ _key, ...d }) => d),
     hotels, tourGuide, vehicle,
-    basePrice, markupAmount, discount, totalPrice, currency,
+    basePrice, markupAmount, discount, totalPrice, currency, quoteCurrency,
     showPrice,
     sightseeingIncluded, adminNotes, customerFacingNotes,
     visaRequirements, travelInsurance, cancellationPolicy, inclusions, exclusions,
@@ -1307,7 +1333,7 @@ export function AdminCustomRequestDetail() {
     hotels,
     tourGuide: tourGuide || undefined,
     vehicle: vehicle || undefined,
-    pricing: { basePrice, markupAmount, discount, totalPrice, currency, pricePerPerson: false, showPrice },
+    pricing: { ...convertPricingFromUsd({ basePrice, markupAmount, discount, totalPrice }, fxRate ?? 1), currency: effectiveQuoteCurrency, fxRate: !legacyCurrency && fxRate && effectiveQuoteCurrency !== 'USD' ? fxRate : null, pricePerPerson: false, showPrice },
     sightseeingIncluded,
     adminNotes,
     customerFacingNotes,
@@ -1317,7 +1343,7 @@ export function AdminCustomRequestDetail() {
     inclusions,
     exclusions,
     hotelOptionLabels: hotelOptionLabels ?? undefined,
-    hotelOptionPrices: hotelOptionLabels ? hotelOptionPrices : undefined,
+    hotelOptionPrices: hotelOptionLabels ? (fxRate && fxRate !== 1 && !legacyCurrency ? Object.fromEntries(Object.entries(hotelOptionPrices).map(([k, v]) => [k, convertPricingFromUsd(v, fxRate)])) : hotelOptionPrices) : undefined,
     confirmedHotelOption: confirmedHotelOption ?? undefined,
   });
 
@@ -2211,8 +2237,25 @@ export function AdminCustomRequestDetail() {
                   <NumberField label="Markup ($)" value={markupAmount} onChange={value => { setMarkupAmount(value); setTotalPrice(Math.max(0, Math.round((basePrice + value - discount) * 100) / 100)); }} min={0} />
                   <NumberField label="Discount" value={discount} onChange={value => { setDiscount(value); setTotalPrice(Math.max(0, Math.round((basePrice + markupAmount - value) * 100) / 100)); }} min={0} />
                   <NumberField label="Total Price" value={totalPrice} onChange={setTotalPrice} min={0} />
-                  <TextField label="Currency" value={currency} onChange={setCurrency} />
+                  <SelectField
+                    label="Quotation currency"
+                    value={legacyCurrency ?? quoteCurrency}
+                    onChange={setQuoteCurrency}
+                    options={legacyCurrency
+                      ? [{ label: legacyCurrency, value: legacyCurrency }]
+                      : QUOTE_CURRENCIES.map((c) => ({ label: usdRate(c, euroRates) || (savedFx?.currency === c) ? c : `${c} (set rate in Settings)`, value: c }))}
+                  />
                 </div>
+                <p className="mt-2 text-xs text-forest/60">
+                  {legacyCurrency
+                    ? `This older quotation was entered directly in ${legacyCurrency}; amounts are saved as typed.`
+                    : <>All amounts above are in USD.{' '}
+                      {quoteCurrency !== 'USD' && fxRate
+                        ? <>The customer, PDF and booking will use <strong>{quoteCurrency}</strong>: total {formatMoney(convertPricingFromUsd({ basePrice, markupAmount, discount, totalPrice }, fxRate).totalPrice, quoteCurrency, 'en')} (1 USD = {fxRate} {quoteCurrency}).</>
+                        : quoteCurrency !== 'USD'
+                          ? <span className="text-red-700">No {quoteCurrency} rate is set in Settings, so this will be saved in USD.</span>
+                          : null}</>}
+                </p>
                 <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-forest/10 bg-cream/50 px-3 py-2">
                   <div>
                     <p className="text-sm font-semibold text-forest">Customer-facing price</p>

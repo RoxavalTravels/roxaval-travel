@@ -115,7 +115,7 @@ export function AdminSettings() {
         <div className="rounded-2xl bg-white p-6 shadow-soft">
           <h2 className="font-semibold">Euro exchange rates</h2>
           <p className="my-3 text-sm">German and French package prices use these rates. Enter EUR for 1 unit of the package currency. Blank means keep the original currency. Rates also apply to new package bookings; existing bookings retain their agreed amounts.</p>
-          <div className="grid gap-4 sm:grid-cols-2">{[...new Set(['USD', 'GBP', 'LKR', ...Object.keys(settings.euroRates || {})])].map(currency => <label key={currency}>{currency} to EUR<input aria-label={`${currency} to EUR`} type="number" min="0.000001" max="1000000" step="any" className="mt-1 block w-full rounded-xl border p-3" value={settings.euroRates?.[currency] ?? ''} onChange={event => {
+          <div className="grid gap-4 sm:grid-cols-2">{[...new Set(['USD', 'AED', 'GBP', 'LKR', ...Object.keys(settings.euroRates || {})])].map(currency => <label key={currency}>{currency} to EUR<input aria-label={`${currency} to EUR`} type="number" min="0.000001" max="1000000" step="any" className="mt-1 block w-full rounded-xl border p-3" value={settings.euroRates?.[currency] ?? ''} onChange={event => {
             const rates = { ...settings.euroRates };
             if (event.target.value === '') delete rates[currency]; else rates[currency] = Number(event.target.value);
             update('euroRates', rates);
