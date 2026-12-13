@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Loader2Icon, SaveIcon, TrashIcon } from 'lucide-react';
 import { apiGetList, apiGetOne, apiPatch, apiPost, ApiRequestError } from '../../../lib/api';
@@ -180,8 +180,25 @@ export function AdminHotelForm() {
     setContactPersons((prev) => prev.map((c, i) => i === index ? { ...c, ...patch } : c));
   };
 
+  // Browser tooltips on a field far up the page were easy to miss, so a blocked save looked like "nothing happens".
+  // We check the few truly required things ourselves and say exactly what is missing, right next to the Save button.
+  const [formError, setFormError] = useState<string[]>([]);
+  const errorRef = useRef<HTMLDivElement>(null);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const problems: string[] = [];
+    if (!name.en?.trim()) problems.push('Hotel name (English) is required.');
+    if (!destination) problems.push('Please choose a destination.');
+    roomTypes.forEach((r, i) => (r.seasonalRates || []).forEach((sr, si) => {
+      if (!sr.validFrom || !sr.validTo) problems.push(`Room ${i + 1}, season ${si + 1}: both "Valid From" and "Valid To" dates are required (or remove the season).`);
+    }));
+    setFormError(problems);
+    if (problems.length) {
+      toast(problems[0], 'error');
+      requestAnimationFrame(() => errorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+      return;
+    }
     setSaving(true);
     const payload = {
       name,
@@ -222,7 +239,7 @@ export function AdminHotelForm() {
     <div>
       <PageHeader title={isEdit ? 'Edit Hotel' : 'Add Hotel'} subtitle="Partner accommodation details, rooms and meal plans" />
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} noValidate className="space-y-6">
         <div className="rounded-2xl bg-white p-6 shadow-soft">
           <p className="mb-4 font-display text-sm font-semibold text-forest">Basics</p>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -231,10 +248,10 @@ export function AdminHotelForm() {
             <SelectField label="Category" value={category} onChange={setCategory} options={CATEGORY_OPTIONS.map((c) => ({ label: c, value: c }))} />
             <NumberField label="Star Rating" value={starRating} onChange={setStarRating} min={1} step={1} />
             <SelectField label="Status" value={status} onChange={setStatus} options={[{ label: 'Active', value: 'active' }, { label: 'Inactive', value: 'inactive' }]} />
-            <TranslatedInput label="Address" value={address} onChange={setAddress} required />
+            <TranslatedInput label="Address" value={address} onChange={setAddress} />
           </div>
           <div className="mt-4">
-            <TranslatedTextarea label="Description" value={description} onChange={setDescription} required />
+            <TranslatedTextarea label="Description" value={description} onChange={setDescription} />
           </div>
           <div className="mt-4">
             <CheckboxField label="Partner hotel" checked={isPartner} onChange={setIsPartner} />
@@ -361,6 +378,13 @@ export function AdminHotelForm() {
             )}
           </div>
         </div>
+
+        {formError.length > 0 && (
+          <div ref={errorRef} role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+            <p className="font-semibold">The hotel was not saved. Please fix:</p>
+            <ul className="mt-1 list-disc pl-5">{formError.map((m) => <li key={m}>{m}</li>)}</ul>
+          </div>
+        )}
 
         <div className="flex justify-end gap-3">
           <button type="button" onClick={() => navigate('/admin/hotels')} className="rounded-full border border-forest/15 px-6 py-3 text-sm font-semibold text-forest hover:bg-cream">
