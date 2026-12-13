@@ -594,6 +594,8 @@ export function AdminCustomRequestDetail() {
   const [rawItinerary, setRawItinerary] = useState<RawItineraryFields | null>(null);
   const [hotelOptionLabels, setHotelOptionLabels] = useState<Record<string, string> | null>(null);
   const [hotelOptionPrices, setHotelOptionPrices] = useState<Record<string, { basePrice: number; discount: number; totalPrice: number }>>({});
+  // Options whose price follows their hotels/activities. Typing a price switches that option to manual; a saved quotation always loads as manual.
+  const [optionAuto, setOptionAuto] = useState<Record<string, boolean>>({});
   const [confirmedHotelOption, setConfirmedHotelOption] = useState<string | null>(null);
   const [activeOptionKey, setActiveOptionKey] = useState('A');
 
@@ -731,6 +733,7 @@ export function AdminCustomRequestDetail() {
       setVehicle(itin.vehicle?._id || '');
       setHotelOptionLabels(itin.hotelOptionLabels ?? null);
       setHotelOptionPrices(itin.hotelOptionPrices ?? {});
+      setOptionAuto({});
       setConfirmedHotelOption(itin.confirmedHotelOption ?? null);
       if (itin.hotelOptionLabels) {
         setActiveOptionKey(Object.keys(itin.hotelOptionLabels)[0] || 'A');
@@ -792,6 +795,7 @@ export function AdminCustomRequestDetail() {
       setCustomerFacingNotes(DEFAULT_CUSTOMER_FACING_NOTES);
       setHotelOptionLabels(null);
       setHotelOptionPrices({});
+      setOptionAuto({});
       setConfirmedHotelOption(null);
       setActiveOptionKey('A');
       setRouteLegs([]);
@@ -996,6 +1000,7 @@ export function AdminCustomRequestDetail() {
     const labels: Record<string, string> = { A: 'Option A', B: 'Option B' };
     setHotelOptionLabels(labels);
     setHotelOptionPrices({ A: { basePrice, discount, totalPrice }, B: { basePrice: 0, discount: 0, totalPrice: 0 } });
+    setOptionAuto({ A: true, B: true });
     setActiveOptionKey('A');
     // Assign existing hotels to Option A
     setDays((prev) => prev.map((d) => ({
@@ -1013,6 +1018,7 @@ export function AdminCustomRequestDetail() {
     }));
     setHotelOptionLabels(null);
     setHotelOptionPrices({});
+    setOptionAuto({});
     setConfirmedHotelOption(null);
     setActiveOptionKey('A');
   };
@@ -1024,6 +1030,7 @@ export function AdminCustomRequestDetail() {
     if (!nextKey) return;
     setHotelOptionLabels((prev) => ({ ...prev!, [nextKey]: `Option ${nextKey}` }));
     setHotelOptionPrices((prev) => ({ ...prev, [nextKey]: { basePrice: 0, discount: 0, totalPrice: 0 } }));
+    setOptionAuto((prev) => ({ ...prev, [nextKey]: true }));
     setActiveOptionKey(nextKey);
   };
 
@@ -1113,6 +1120,35 @@ export function AdminCustomRequestDetail() {
   const suggestedTotal = sightseeingIncluded ? suggestedTotalWithSightseeing : suggestedTotalWithoutSightseeing;
 
   const markedUpTotal = suggestedTotal + markupAmount;
+
+  // Per-option suggested price: that option's hotel on every day (first one picked, as the voucher/PDF mirror does)
+  // + the same activities/transfers/flights/vehicle as the default price + markup.
+  const optionSuggested = (key: string) => {
+    const rooms = days.reduce((sum, d) => sum + (d.hotelOptions.find((h) => h.optionKey === key)?.roomCost || 0), 0);
+    const rest = days.reduce((sum, d) => sum + dayCostOf({ ...d, roomCost: 0 }, { excludeSightseeing: !sightseeingIncluded }), 0);
+    return Math.round((rooms + rest + guideVehicleCost + markupAmount) * 100) / 100;
+  };
+  const optionSuggestedKey = hotelOptionLabels ? Object.keys(hotelOptionLabels).map((k) => `${k}:${optionSuggested(k)}`).join('|') : '';
+  useEffect(() => {
+    if (!hotelOptionLabels) return;
+    setHotelOptionPrices((prev) => {
+      let changed = false;
+      const next = { ...prev };
+      for (const key of Object.keys(hotelOptionLabels)) {
+        if (optionAuto[key] === false || optionAuto[key] === undefined) continue;
+        const base = optionSuggested(key);
+        const cur = prev[key] ?? { basePrice: 0, discount: 0, totalPrice: 0 };
+        const total = Math.max(0, Math.round((base - cur.discount) * 100) / 100);
+        if (cur.basePrice !== base || cur.totalPrice !== total) {
+          next[key] = { ...cur, basePrice: base, totalPrice: total };
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+    // optionSuggestedKey captures every input that moves a suggestion (rooms, activities, transfers, flights, vehicle, markup, sightseeing)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [optionSuggestedKey, optionAuto, hotelOptionLabels]);
 
   const changeVehicle = (nextVehicle: string) => {
     const oldRate = vehicle ? vehiclePricePerDay[vehicle] : 0;
@@ -2211,25 +2247,28 @@ export function AdminCustomRequestDetail() {
                           <NumberField
                             label="Base Price"
                             value={hotelOptionPrices[key]?.basePrice ?? 0}
-                            onChange={(v) => setHotelOptionPrices((p) => ({ ...p, [key]: { ...p[key] ?? { discount: 0, totalPrice: 0 }, basePrice: v, totalPrice: Math.max(0, v - (p[key]?.discount ?? 0)) } }))}
+                            onChange={(v) => { setOptionAuto((a) => ({ ...a, [key]: false })); setHotelOptionPrices((p) => ({ ...p, [key]: { ...p[key] ?? { discount: 0, totalPrice: 0 }, basePrice: v, totalPrice: Math.max(0, v - (p[key]?.discount ?? 0)) } })); }}
                             min={0}
                           />
                           <NumberField
                             label="Discount"
                             value={hotelOptionPrices[key]?.discount ?? 0}
-                            onChange={(v) => setHotelOptionPrices((p) => ({ ...p, [key]: { ...p[key] ?? { basePrice: 0, totalPrice: 0 }, discount: v, totalPrice: Math.max(0, (p[key]?.basePrice ?? 0) - v) } }))}
+                            onChange={(v) => { setOptionAuto((a) => ({ ...a, [key]: false })); setHotelOptionPrices((p) => ({ ...p, [key]: { ...p[key] ?? { basePrice: 0, totalPrice: 0 }, discount: v, totalPrice: Math.max(0, (p[key]?.basePrice ?? 0) - v) } })); }}
                             min={0}
                           />
                           <NumberField
                             label="Total Price"
                             value={hotelOptionPrices[key]?.totalPrice ?? 0}
-                            onChange={(v) => setHotelOptionPrices((p) => ({ ...p, [key]: { ...p[key] ?? { basePrice: 0, discount: 0 }, totalPrice: v } }))}
+                            onChange={(v) => { setOptionAuto((a) => ({ ...a, [key]: false })); setHotelOptionPrices((p) => ({ ...p, [key]: { ...p[key] ?? { basePrice: 0, discount: 0 }, totalPrice: v } })); }}
                             min={0}
                           />
                         </div>
                       ))}
                     </div>
-                    <p className="mt-2 text-[11px] text-forest/40">Set a total price for each option. The customer will see all options with their prices.</p>
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-[11px] text-forest/40">Each option's price is calculated from its hotels, the activities, transfers, vehicle and markup. Typing a price keeps that option's price as you set it.</p>
+                      <button type="button" onClick={() => setOptionAuto(Object.fromEntries(Object.keys(hotelOptionLabels).map((k) => [k, true])))} className="rounded-lg border border-forest/20 px-3 py-1 text-xs font-medium text-forest hover:bg-forest/5">Recalculate from hotels &amp; activities</button>
+                    </div>
                   </div>
                 )}
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
