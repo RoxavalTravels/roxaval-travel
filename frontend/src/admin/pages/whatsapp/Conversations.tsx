@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { CheckCheckIcon, CheckIcon, ClockIcon, DownloadIcon, FileTextIcon, Loader2Icon, MessageCircleIcon, PaperclipIcon, SearchIcon, SendIcon, SmileIcon, Volume2Icon, VolumeXIcon, XIcon } from 'lucide-react';
+import { CheckCheckIcon, CheckIcon, ClockIcon, DownloadIcon, FileTextIcon, Loader2Icon, MessageCircleIcon, PaperclipIcon, PlusIcon, SearchIcon, SendIcon, SmileIcon, Volume2Icon, VolumeXIcon, XIcon } from 'lucide-react';
 import { PageHeader } from '../../components/PageHeader';
 import { useToast } from '../../components/ToastProvider';
 import { useAdminAuth } from '../../context/AdminAuthContext';
@@ -121,6 +121,76 @@ function MediaBubble({ m }: { m: ChatMessage }) {
   );
 }
 
+interface Contact {
+  customerId: string;
+  name: string | null;
+  phone: string | null;
+  hasWhatsApp: boolean;
+  conversationId: string | null;
+}
+
+/** "New chat": search customers/leads (or type a number with a country code) and open the chat. Sends nothing. */
+function NewChat({ onOpen, onClose }: { onOpen: (id: string) => void; onClose: () => void }) {
+  const toast = useToast();
+  const [q, setQ] = useState('');
+  const [results, setResults] = useState<Contact[]>([]);
+  const [busy, setBusy] = useState(false);
+  const typedNumber = /^\+?[\d\s().-]{8,20}$/.test(q.trim()) && q.trim().startsWith('+');
+
+  useEffect(() => {
+    if (q.trim().length < 2) { setResults([]); return; }
+    let stale = false;
+    const t = setTimeout(() => {
+      apiGetOne<Contact[]>('/meta/whatsapp/conversations/contacts', { q: q.trim() })
+        .then((r) => { if (!stale) setResults(r); })
+        .catch(() => { if (!stale) setResults([]); });
+    }, 300);
+    return () => { stale = true; clearTimeout(t); };
+  }, [q]);
+
+  const open = async (body: Record<string, unknown>) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const c = await apiPost<{ _id: string }>('/meta/whatsapp/conversations/open-contact', body);
+      onOpen(c._id);
+    } catch (e) {
+      toast(e instanceof ApiRequestError ? e.message : 'Could not open the chat.', 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="flex-1 overflow-y-auto" aria-label="New chat">
+      <div className="flex items-center gap-2 border-b border-forest/10 px-3 py-2">
+        <button onClick={onClose} aria-label="Back to conversations" className="rounded-full p-1.5 hover:bg-forest/5"><XIcon className="h-4 w-4" /></button>
+        <p className="text-sm font-semibold text-forest">New chat</p>
+      </div>
+      <div className="p-3">
+        <div className="flex items-center gap-2 rounded-xl border border-forest/15 px-3 py-2">
+          <SearchIcon className="h-4 w-4 shrink-0 text-forest/50" />
+          <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Name, email, phone or inquiry no." aria-label="Search customers" className="w-full bg-transparent text-sm outline-none" />
+        </div>
+        <p className="mt-2 text-[11px] text-forest/50">Opening a chat sends nothing. If the customer has not messaged in the last 24 hours, only an approved template can be sent first.</p>
+      </div>
+      {typedNumber && (
+        <button disabled={busy} onClick={() => void open({ phone: q.trim() })} className="block w-full border-y border-forest/5 px-4 py-3 text-left text-sm hover:bg-forest/5 disabled:opacity-50">
+          Chat with the number <span className="font-semibold text-forest">{q.trim()}</span>
+        </button>
+      )}
+      {results.map((r) => (
+        <button key={r.customerId} disabled={busy || !r.hasWhatsApp} onClick={() => void open({ customerId: Number(r.customerId) })}
+          className="block w-full border-b border-forest/5 px-4 py-3 text-left hover:bg-forest/5 disabled:opacity-50">
+          <span className="block truncate text-sm font-semibold text-forest">{r.name || 'Customer'}</span>
+          <span className="block text-xs text-forest/60">{r.hasWhatsApp ? `${r.phone}${r.conversationId ? ' · chat exists' : ''}` : 'No number with a country code'}</span>
+        </button>
+      ))}
+      {q.trim().length >= 2 && !typedNumber && results.length === 0 && <p className="px-4 text-sm text-forest/60">No customers found. To message a new number, type it with its country code, e.g. +94 77 123 4567.</p>}
+    </div>
+  );
+}
+
 export function AdminWhatsAppConversations() {
   const toast = useToast();
   const { user } = useAdminAuth();
@@ -132,6 +202,7 @@ export function AdminWhatsAppConversations() {
   const [listError, setListError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [unreadOnly, setUnreadOnly] = useState(false);
+  const [newChat, setNewChat] = useState(false);
   const [text, setText] = useState('');
   const [template, setTemplate] = useState('');
   const [sending, setSending] = useState(false);
@@ -295,11 +366,15 @@ export function AdminWhatsAppConversations() {
             <div className="flex items-center gap-2">
               <button onClick={() => setUnreadOnly(false)} className={`rounded-full px-3 py-1 text-xs font-medium ${!unreadOnly ? 'bg-forest text-white' : 'bg-forest/5 text-forest'}`}>All</button>
               <button onClick={() => setUnreadOnly(true)} className={`rounded-full px-3 py-1 text-xs font-medium ${unreadOnly ? 'bg-forest text-white' : 'bg-forest/5 text-forest'}`}>Unread</button>
-              <button onClick={toggleSound} aria-label={sound ? 'Mute new message sound' : 'Turn on new message sound'} title={sound ? 'Sound on' : 'Sound off'} className="ml-auto rounded-full p-1.5 text-forest/70 hover:bg-forest/5">
+              <button onClick={() => setNewChat(true)} className="ml-auto flex items-center gap-1 rounded-full bg-forest px-3 py-1 text-xs font-medium text-white"><PlusIcon className="h-3.5 w-3.5" /> New chat</button>
+              <button onClick={toggleSound} aria-label={sound ? 'Mute new message sound' : 'Turn on new message sound'} title={sound ? 'Sound on' : 'Sound off'} className="rounded-full p-1.5 text-forest/70 hover:bg-forest/5">
                 {sound ? <Volume2Icon className="h-4 w-4" /> : <VolumeXIcon className="h-4 w-4" />}
               </button>
             </div>
           </div>
+          {newChat ? (
+            <NewChat onClose={() => setNewChat(false)} onOpen={(id) => { setNewChat(false); setParams({ c: id }); void loadList(); }} />
+          ) : (
           <div className="flex-1 overflow-y-auto">
             {listError && <p role="alert" className="p-4 text-sm text-red-700">{listError}</p>}
             {!listError && list.length === 0 && <p className="p-4 text-sm text-forest/60">{search || unreadOnly ? 'No conversations match.' : 'No conversations yet.'}</p>}
@@ -315,6 +390,7 @@ export function AdminWhatsAppConversations() {
               </button>
             ))}
           </div>
+          )}
         </div>
 
         <div className="flex min-h-[50vh] flex-col rounded-2xl bg-white shadow-soft">
