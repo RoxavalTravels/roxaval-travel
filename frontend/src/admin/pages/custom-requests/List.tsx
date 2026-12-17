@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { EyeIcon, Loader2Icon, PlusIcon, SearchIcon, UserCheckIcon, XCircleIcon } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { EyeIcon, Loader2Icon, MessageCircleIcon, PlusIcon, SearchIcon, UserCheckIcon, XCircleIcon } from 'lucide-react';
 import { useAdminList } from '../../hooks/useAdminList';
 import { DataTable, Column } from '../../components/DataTable';
 import { PageHeader } from '../../components/PageHeader';
@@ -9,6 +9,7 @@ import { PriorityBadge } from '../../components/PriorityBadge';
 import { useToast } from '../../components/ToastProvider';
 import { apiDelete, apiPatch, apiPost, ApiRequestError } from '../../../lib/api';
 import { useConfirm } from '../../components/ConfirmDialog';
+import { useAdminAuth } from '../../context/AdminAuthContext';
 import { formatDate } from '../../../lib/date';
 
 interface AdminCustomRequest {
@@ -47,6 +48,23 @@ export function AdminCustomRequestsList() {
   const toast = useToast();
   const confirm = useConfirm();
   const [confirmingId, setConfirmingId] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const { user } = useAdminAuth();
+  const isSuper = user?.role === 'superadmin';
+  const [chatId, setChatId] = useState<string | null>(null);
+
+  // WhatsApp inbox is superadmin only (the server enforces it too). Opening a chat sends nothing.
+  const openChat = async (r: AdminCustomRequest) => {
+    setChatId(r._id);
+    try {
+      const c = await apiPost<{ _id: string | number }>('/meta/whatsapp/conversations/open', { customTourRequestId: Number(r._id) });
+      navigate(`/admin/whatsapp?c=${c._id}`);
+    } catch (err) {
+      toast(err instanceof ApiRequestError ? err.message : 'Could not open the WhatsApp chat.', 'error');
+    } finally {
+      setChatId(null);
+    }
+  };
   const { items, meta, loading, error, page, setPage, refetch } = useAdminList<AdminCustomRequest>('/custom-tours', {
     q: search || undefined,
     status: status || undefined,
@@ -141,6 +159,11 @@ export function AdminCustomRequestsList() {
           <Link to={`/admin/custom-requests/${r._id}`} title="View" className="grid h-8 w-8 place-items-center rounded-lg text-forest/60 hover:bg-cream hover:text-forest">
             <EyeIcon className="h-4 w-4" />
           </Link>
+          {isSuper &&
+          <button type="button" onClick={() => openChat(r)} disabled={chatId !== null} title="Open WhatsApp chat" aria-label={`Open WhatsApp chat with ${r.customer?.user?.fullName || r.referenceNumber}`}
+            className="grid h-8 w-8 place-items-center rounded-lg text-emerald hover:bg-cream disabled:opacity-50">
+            {chatId === r._id ? <Loader2Icon className="h-4 w-4 animate-spin" /> : <MessageCircleIcon className="h-4 w-4" />}
+          </button>}
         </div>
 
   }];
