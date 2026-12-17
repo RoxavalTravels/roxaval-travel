@@ -8,6 +8,7 @@ import { QUOTE_CURRENCIES, usdRate, convertPricingFromUsd, convertPricingToUsd }
 import { formatDate, formatDateTime } from '../../../lib/date';
 import { useToast } from '../../components/ToastProvider';
 import { useConfirm } from '../../components/ConfirmDialog';
+import { useAdminAuth } from '../../context/AdminAuthContext';
 import { PageHeader } from '../../components/PageHeader';
 import { StatusBadge } from '../../components/StatusBadge';
 import { PriorityBadge } from '../../components/PriorityBadge';
@@ -539,6 +540,21 @@ export function AdminCustomRequestDetail() {
   const navigate = useNavigate();
   const toast = useToast();
   const confirm = useConfirm();
+  const { user: adminUser } = useAdminAuth();
+  const [openingChat, setOpeningChat] = useState(false);
+
+  // WhatsApp inbox is superadmin only (the server enforces it too). Opening a chat sends nothing.
+  const openWhatsAppChat = async () => {
+    setOpeningChat(true);
+    try {
+      const c = await apiPost<{ _id: string | number }>('/meta/whatsapp/conversations/open', { customTourRequestId: Number(id) });
+      handleBack(`/admin/whatsapp?c=${c._id}`);
+    } catch (err) {
+      toast(err instanceof ApiRequestError ? err.message : 'Could not open the WhatsApp chat.', 'error');
+    } finally {
+      setOpeningChat(false);
+    }
+  };
 
   const [request, setRequest] = useState<RequestDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -1511,6 +1527,12 @@ export function AdminCustomRequestDetail() {
             <p className="mt-3 text-sm font-medium text-forest">{request.customer?.user?.fullName}</p>
             <p className="text-xs text-forest/60">{request.customer?.user?.email}</p>
             <p className="text-xs text-forest/60">{request.customer?.user?.phone}</p>
+            {adminUser?.role === 'superadmin' && request.customer?.user?.phone &&
+            <button type="button" onClick={openWhatsAppChat} disabled={openingChat}
+            className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-light disabled:opacity-60">
+                {openingChat ? <Loader2Icon className="h-3.5 w-3.5 animate-spin" /> : <MessageCircleIcon className="h-3.5 w-3.5" />} WhatsApp chat
+              </button>
+            }
             {(request.customer?.country || request.customer?.dateOfBirth || request.customer?.passportNumber) &&
             <dl className="mt-3 space-y-1.5 border-t border-forest/10 pt-3 text-xs">
                 {request.customer?.country &&
