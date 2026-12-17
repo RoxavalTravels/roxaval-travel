@@ -30,13 +30,14 @@ const STATUS_STYLE: Record<WhatsAppLog['status'], string> = {
 export function WhatsAppPanel({ bookingId, bookingStatus }: { bookingId: string; bookingStatus: string }) {
   const toast = useToast();
   const [enabled, setEnabled] = useState(false);
+  const [auto, setAuto] = useState(false);
   const [messages, setMessages] = useState<WhatsAppLog[]>([]);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
 
   const load = () =>
-    apiGetOne<{ enabled: boolean; messages: WhatsAppLog[] }>(`/bookings/${bookingId}/whatsapp`)
-      .then((r) => { setEnabled(r.enabled); setMessages(r.messages); })
+    apiGetOne<{ enabled: boolean; auto?: boolean; messages: WhatsAppLog[] }>(`/bookings/${bookingId}/whatsapp`)
+      .then((r) => { setEnabled(r.enabled); setAuto(!!r.auto); setMessages(r.messages); })
       .catch(() => {})
       .finally(() => setLoading(false));
 
@@ -74,7 +75,7 @@ export function WhatsAppPanel({ bookingId, bookingStatus }: { bookingId: string;
         }
       </div>
       {messages.length === 0 ?
-      <p className="mt-3 text-sm text-slate-500">Nothing sent yet. It goes out automatically when the booking is confirmed.</p> :
+      <p className="mt-3 text-sm text-slate-500">{auto ? 'Nothing sent yet. It goes out automatically when the booking is confirmed.' : 'Nothing sent yet. Confirmations are not sent automatically: use "Send now" if the customer wants one on WhatsApp.'}</p> :
       <ul className="mt-3 divide-y divide-slate-100">
           {messages.map((m) =>
         <li key={m._id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">

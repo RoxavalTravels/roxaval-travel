@@ -50,7 +50,7 @@ export function Auth() {
   else if (signup && (Array.from(password).length < 8 || new TextEncoder().encode(password).length > 72 || !/\p{L}/u.test(password) || !/\p{N}/u.test(password))) errors.password = t('passwordHelp');
   const fieldProps = (field: AuthField) => ({
     'aria-invalid': Boolean(touched[field] && errors[field]),
-    'aria-describedby': [touched[field] && errors[field] ? `${field}-error` : '', field === 'phone' ? 'phone-help' : field === 'password' && signup ? 'password-help' : ''].filter(Boolean).join(' ') || undefined,
+    'aria-describedby': [touched[field] && errors[field] ? `${field}-error` : '', field === 'phone' ? 'phone-help phone-whatsapp' : field === 'password' && signup ? 'password-help' : ''].filter(Boolean).join(' ') || undefined,
   });
   const fieldError = (field: AuthField) => touched[field] && errors[field] ? <p id={`${field}-error`} aria-live="polite" className="mt-1 text-xs text-red-700">{errors[field]}</p> : null;
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -98,6 +98,7 @@ export function Auth() {
           </div>
           {fieldError('phone')}
           <p id="phone-help" className="mt-2 text-xs text-forest/75">{t('phoneHelp')}</p>
+          <p id="phone-whatsapp" className="mt-1 text-xs text-forest/75">{t('phoneWhatsappNotice')}</p>
         </div>}
         <label className="block text-sm">{t('passwordPlaceholder')}<input {...fieldProps('password')} name="password" type={show ? 'text' : 'password'} autoComplete={signup ? 'new-password' : 'current-password'} value={password} onChange={e => setPassword(e.target.value)} required maxLength={signup ? 72 : 1024} disabled={busy} className={inputClass} /></label>
         {fieldError('password')}

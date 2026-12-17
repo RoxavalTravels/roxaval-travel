@@ -9,6 +9,7 @@
   "fullName": "Nom Complet",
   "email": "E-mail",
   "phoneOptional": "Téléphone (facultatif)",
+  "phoneWhatsappNotice": "Si vous indiquez un numéro, nous pouvons vous répondre sur WhatsApp. Répondez STOP à tout moment pour vous désabonner.",
   "subject": "Sujet",
   "message": "Message",
   "messagePlaceholder": "Dites-nous comment nous pouvons vous aider...",

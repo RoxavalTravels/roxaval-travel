@@ -9,6 +9,7 @@
   "fullName": "Full Name",
   "email": "Email",
   "phoneOptional": "Phone (optional)",
+  "phoneWhatsappNotice": "If you give a number, we may reply on WhatsApp. Reply STOP at any time to opt out.",
   "subject": "Subject",
   "message": "Message",
   "messagePlaceholder": "Tell us how we can help...",

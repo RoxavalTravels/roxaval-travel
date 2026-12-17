@@ -130,7 +130,8 @@ export function ContactUs() {
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-forest">{t('phoneOptional')}</label>
-                  <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full rounded-xl border border-forest/10 bg-cream/50 px-4 py-3 outline-none focus:border-emerald focus:ring-1 focus:ring-emerald" />
+                  <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} aria-describedby="contact-phone-whatsapp" className="w-full rounded-xl border border-forest/10 bg-cream/50 px-4 py-3 outline-none focus:border-emerald focus:ring-1 focus:ring-emerald" />
+                  <p id="contact-phone-whatsapp" className="mt-1.5 text-xs text-forest/75">{t('phoneWhatsappNotice')}</p>
                 </div>
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-forest">{t('subject')}</label>
