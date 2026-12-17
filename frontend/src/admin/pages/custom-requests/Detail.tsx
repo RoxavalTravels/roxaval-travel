@@ -1415,11 +1415,19 @@ export function AdminCustomRequestDetail() {
     }
     setSending(true);
     try {
-      await apiPost(`/custom-tours/${id}/itinerary`, buildItineraryPayload());
-      toast('Itinerary sent to customer.');
+      // The quotation is shared by WhatsApp, not the website: save it as sent (no website notification),
+      // then open the customer's chat so the admin can send the quotation PDF there. Nothing is sent automatically.
+      await apiPost(`/custom-tours/${id}/itinerary`, { ...buildItineraryPayload(), notifyCustomer: false });
       setForceEdit(false);
       needsBaselineRef.current = true;
-      load();
+      if (adminUser?.role === 'superadmin' && request?.customer?.user?.phone) {
+        toast('Itinerary saved. Opening the WhatsApp chat: attach the quotation PDF and send it there.');
+        load();
+        await openWhatsAppChat();
+      } else {
+        toast('Itinerary saved as sent. Share the quotation with the customer by WhatsApp (nothing was sent from the website).');
+        load();
+      }
     } catch (err) {
       toast(err instanceof ApiRequestError ? err.message : 'Failed to send itinerary.', 'error');
     } finally {
@@ -2398,7 +2406,7 @@ export function AdminCustomRequestDetail() {
                 </button>
                 <button type="submit" disabled={sending} className="flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-cream hover:bg-emerald disabled:opacity-70">
                   {sending ? <Loader2Icon className="h-4 w-4 animate-spin" /> : <SendIcon className="h-4 w-4" />}
-                  Send Itinerary to Customer
+                  Send Itinerary via WhatsApp
                 </button>
               </div>
             </form>
