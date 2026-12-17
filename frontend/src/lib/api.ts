@@ -171,3 +171,22 @@ export function apiUploadImages(files: File[]): Promise<{ urls: string[] }> {
   files.forEach((f) => formData.append('images[]', f));
   return request<{ urls: string[] }>('/uploads/images', { method: 'POST', formData }).then((r) => r.data);
 }
+
+// Authenticated file download (cookie session, one silent refresh on 401) returned as a Blob, for <img>/<audio>/<video> and downloads.
+export async function apiGetBlob(path: string): Promise<Blob> {
+  const url = `${API_BASE_URL}${path}`;
+  let res = await fetch(url, { credentials: 'include' });
+  if (res.status === 401 && (await tryRefresh())) {
+    res = await fetch(url, { credentials: 'include' });
+  }
+  if (!res.ok) {
+    let message = 'Could not load the file.';
+    try {
+      message = (await res.json()).message || message;
+    } catch {
+      // not JSON
+    }
+    throw new ApiRequestError(message, res.status);
+  }
+  return res.blob();
+}
