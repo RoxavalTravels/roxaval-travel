@@ -12,6 +12,7 @@ import { useAdminAuth } from '../../context/AdminAuthContext';
 import { PageHeader } from '../../components/PageHeader';
 import { StatusBadge } from '../../components/StatusBadge';
 import { PriorityBadge } from '../../components/PriorityBadge';
+import { RequestDetailsForm } from './RequestDetailsForm';
 import { Timeline } from '../../../components/ui/Timeline';
 import { resolveRequestStage } from '../../../lib/tourTimeline';
 import { MessagingPanel } from '../../../components/messaging/MessagingPanel';
@@ -557,6 +558,7 @@ export function AdminCustomRequestDetail() {
   };
 
   const [request, setRequest] = useState<RequestDetail | null>(null);
+  const [editingDetails, setEditingDetails] = useState(false);
   const [loading, setLoading] = useState(true);
   const [assigning, setAssigning] = useState(false);
   const [confirmingBooking, setConfirmingBooking] = useState(false);
@@ -1559,7 +1561,11 @@ export function AdminCustomRequestDetail() {
           <div className="rounded-2xl bg-white p-6 shadow-soft">
             <div className="flex items-center justify-between">
               <p className="font-display text-sm font-semibold text-forest">Request Details</p>
-              <StatusBadge status={request.status} />
+              <div className="flex items-center gap-2">
+                {request.status !== 'Booking Confirmed' && !editingDetails &&
+                <button type="button" onClick={() => setEditingDetails(true)} className="flex items-center gap-1 text-[11px] font-semibold text-emerald hover:underline"><PencilIcon className="h-3 w-3" /> Edit details</button>}
+                <StatusBadge status={request.status} />
+              </div>
             </div>
             <Timeline className="mt-4" {...resolveRequestStage({ requestStatus: request.status, itineraryStatus: request.itinerary?.status })} />
             <dl className="mt-5 space-y-2.5 text-sm">
@@ -1605,6 +1611,9 @@ export function AdminCustomRequestDetail() {
                   </dd>
                 </div>
               }
+              {editingDetails ?
+              <RequestDetailsForm request={request} onCancel={() => setEditingDetails(false)} onSaved={() => { setEditingDetails(false); load(); }} /> :
+              <>
               <div className="flex justify-between"><dt className="text-forest/50">Travelers</dt><dd className="text-forest">{request.travelers.adults} Adults, {request.travelers.children} Children, {request.travelers.infants} Infants</dd></div>
               {(request.travelers.childAges?.length ?? 0) > 0 &&
               <div className="flex justify-between"><dt className="text-forest/50">Child Ages</dt><dd className="text-forest">{request.travelers.childAges?.join(', ')}</dd></div>
@@ -1626,6 +1635,8 @@ export function AdminCustomRequestDetail() {
               }
               {request.sightseeingPreference && request.sightseeingPreference !== 'No Preference' &&
               <div className="flex justify-between"><dt className="text-forest/50">Sightseeing in Budget</dt><dd className="text-forest">{request.sightseeingPreference}</dd></div>
+              }
+              </>
               }
               <div className="flex items-center justify-between">
                 <dt className="text-forest/50">Priority</dt>
